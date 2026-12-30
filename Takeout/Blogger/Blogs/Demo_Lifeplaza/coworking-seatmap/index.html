@@ -1,0 +1,1035 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lifeplaza Co-working Space - 2D Interactive Seatmap (Light Theme)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #eeeeee;
+      margin: 0;
+      padding: 20px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .wrapper-container {
+      max-width: 1650px;
+      margin: 0 auto;
+    }
+    /* ===== LIFEPLAZA CO-WORKING 2D SEATMAP - LIGHT MODERN THEME (WHITE / CLEAN) ===== */
+:root {
+  --lp-cw-bg: #ffffff;
+  --lp-cw-card: #f8fafc;
+  --lp-cw-card-hover: #f1f5f9;
+  --lp-cw-panel: #ffffff;
+  --lp-cw-border: #e2e8f0;
+  --lp-cw-border-dark: #cbd5e1;
+  --lp-cw-text: #1e293b;
+  --lp-cw-text-secondary: #475569;
+  --lp-cw-muted: #64748b;
+  --lp-cw-green: #8BC34A;
+  --lp-cw-green-dark: #7CB34A;
+  --lp-cw-gold: #f59e0b;
+}
+
+/* Fullwidth Co-working Page Layout - White & Light matching main theme */
+body.lp-coworking-page {
+  background-color: #eeeeee !important;
+}
+
+body.lp-coworking-page #sidebar,
+body.lp-coworking-page .lp-sidebar-block,
+body.lp-coworking-page #lpHotNewsBlock,
+body.lp-coworking-page #lpCategoryBlock {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.lp-coworking-page #content {
+  max-width: 1750px !important;
+  width: 100% !important;
+  padding: 16px 20px 40px !important;
+  margin: 0 auto !important;
+}
+
+body.lp-coworking-page .lp-grid {
+  display: block !important;
+  grid-template-columns: 1fr !important;
+  width: 100% !important;
+  gap: 0 !important;
+}
+
+body.lp-coworking-page #main {
+  max-width: 100% !important;
+  width: 100% !important;
+  float: none !important;
+}
+
+body.lp-coworking-page .lp-single-post {
+  background: #ffffff !important;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06) !important;
+  border-radius: 4px !important;
+  padding: 22px 24px 30px !important;
+  margin-bottom: 20px !important;
+}
+
+body.lp-coworking-page .lp-single-post .post-title,
+body.lp-coworking-page .lp-single-post .post-title a {
+  color: #1e293b !important;
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  margin-bottom: 8px !important;
+}
+
+body.lp-coworking-page .lp-single-post .post-meta,
+body.lp-coworking-page .lp-single-post .post-meta .post-date,
+body.lp-coworking-page .lp-single-post .post-footer-info {
+  color: #64748b !important;
+}
+
+/* Seatmap Container (White Card Aesthetic) */
+#lpCoworkingWrap {
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+  overflow: hidden;
+  margin: 16px 0 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#lpCoworkingWrap.fullscreen-active {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 999999 !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+}
+
+.lp-cw-header {
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lp-cw-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lp-cw-logo {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #8BC34A, #689F38);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(139,195,74,0.3);
+}
+
+.lp-cw-title h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.lp-cw-title p {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+}
+
+.lp-cw-tabs {
+  display: flex;
+  background: #e2e8f0;
+  padding: 3px;
+  border-radius: 24px;
+}
+
+.lp-cw-tab-btn {
+  background: transparent;
+  border: none;
+  color: #475569;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lp-cw-tab-btn.active {
+  background: #8BC34A;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(139,195,74,0.4);
+}
+
+.lp-cw-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lp-cw-btn-toggle {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lp-cw-btn-toggle:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.lp-cw-btn-toggle.active {
+  background: rgba(139, 195, 74, 0.12);
+  border-color: #8BC34A;
+  color: #558B2F;
+}
+
+.lp-cw-body {
+  display: flex;
+  position: relative;
+  height: 680px;
+  overflow: hidden;
+}
+
+.lp-cw-map-stage {
+  flex: 1;
+  position: relative;
+  background: #f8fafc;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+
+.lp-cw-map-stage:active {
+  cursor: grabbing;
+}
+
+.lp-cw-map-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transition: transform 0.08s ease-out;
+  will-change: transform;
+}
+
+.lp-cw-svg {
+  display: block;
+}
+
+.lp-cw-zone {
+  cursor: pointer;
+  transition: all 0.25s ease;
+  fill-opacity: 0.45;
+  stroke-width: 1.8;
+}
+
+.lp-cw-zone.cat-meeting { fill: #f59e0b; stroke: #d97706; }
+.lp-cw-zone.cat-po { fill: #0284c7; stroke: #0369a1; }
+.lp-cw-zone.cat-hotdesk { fill: #8b5cf6; stroke: #6d28d9; }
+.lp-cw-zone.cat-amenity { fill: #10b981; stroke: #059669; }
+.lp-cw-zone.status-occupied { fill: #64748b !important; stroke: #475569 !important; fill-opacity: 0.6 !important; }
+
+.lp-cw-zone:hover {
+  fill-opacity: 0.8 !important;
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 6px rgba(0,0,0,0.35));
+}
+
+.lp-cw-zone.selected {
+  fill-opacity: 0.85 !important;
+  stroke: #0f172a !important;
+  stroke-width: 3.5;
+  stroke-dasharray: 5 3;
+  animation: lpDash 1.5s linear infinite;
+}
+
+@keyframes lpDash { to { stroke-dashoffset: -16; } }
+
+.lp-cw-label {
+  font-size: 8px;
+  font-weight: 800;
+  fill: #0f172a;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  paint-order: stroke fill;
+  stroke: #ffffff;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lp-cw-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+  opacity: 0;
+  transform: translate(-50%, -120%);
+  transition: opacity 0.15s;
+  min-width: 155px;
+}
+
+.lp-cw-tooltip.visible { opacity: 1; }
+.lp-cw-tooltip .tt-title { font-weight: 700; font-size: 12px; margin-bottom: 2px; color: #f8fafc; }
+.lp-cw-tooltip .tt-price { font-weight: 700; color: #fbbf24; margin-top: 3px; }
+
+.lp-cw-map-ctrls {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 50;
+}
+
+.lp-cw-ctrl-btn {
+  width: 34px;
+  height: 34px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: all 0.2s;
+}
+
+.lp-cw-ctrl-btn:hover { background: #f1f5f9; color: #000; border-color: #94a3b8; }
+
+.lp-cw-legend {
+  position: absolute;
+  left: 64px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 6px 14px;
+  border-radius: 20px;
+  z-index: 40;
+  font-size: 11px;
+}
+
+.lp-cw-legend-item { display: flex; align-items: center; gap: 5px; color: #334155; font-weight: 600; }
+.lp-cw-legend-dot { width: 9px; height: 9px; border-radius: 50%; }
+
+.lp-cw-sidebar {
+  width: 350px;
+  background: #ffffff;
+  border-left: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 60;
+}
+
+.lp-cw-sec {
+  padding: 16px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.lp-cw-sec-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #64748b;
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.lp-cw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lp-cw-chip {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  padding: 5px 11px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lp-cw-chip:hover { background: #f1f5f9; color: #0f172a; }
+.lp-cw-chip.active { background: rgba(139, 195, 74, 0.15); border-color: #8BC34A; color: #33691E; font-weight: 700; }
+
+.lp-cw-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lp-cw-stat-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+}
+
+.lp-cw-stat-num { font-size: 17px; font-weight: 800; color: #0f172a; }
+.lp-cw-stat-lbl { font-size: 9px; color: #64748b; margin-top: 2px; }
+
+.lp-cw-detail-sec {
+  flex: 1;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.lp-cw-empty {
+  text-align: center;
+  padding: 40px 10px;
+  color: #64748b;
+  margin: auto;
+}
+
+.lp-cw-card-detail {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lp-cw-zone-name { font-size: 18px; font-weight: 800; color: #0f172a; line-height: 1.25; }
+.lp-cw-zone-code { font-size: 11px; font-weight: 700; color: #d97706; }
+
+.lp-cw-pill {
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.lp-cw-pill.avail { background: rgba(16, 185, 129, 0.15); color: #047857; border: 1px solid rgba(16, 185, 129, 0.3); }
+.lp-cw-pill.occ { background: rgba(100, 116, 139, 0.15); color: #475569; border: 1px solid rgba(100, 116, 139, 0.3); }
+
+.lp-cw-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lp-cw-metric { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; }
+.lp-cw-metric-lbl { font-size: 10px; color: #64748b; }
+.lp-cw-metric-val { font-size: 14px; font-weight: 700; color: #0f172a; margin-top: 2px; }
+
+.lp-cw-price-box {
+  background: linear-gradient(135deg, rgba(139, 195, 74, 0.1) 0%, rgba(248, 250, 252, 0.8) 100%);
+  border: 1px solid rgba(139, 195, 74, 0.3);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.lp-cw-price-lbl { font-size: 10px; color: #64748b; }
+.lp-cw-price-main { font-size: 19px; font-weight: 800; color: #2e7d32; }
+.lp-cw-price-sub { font-size: 11px; color: #475569; margin-top: 2px; }
+
+.lp-cw-btn-book {
+  background: linear-gradient(135deg, #8BC34A 0%, #689F38 100%);
+  border: none;
+  color: #ffffff;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(139, 195, 74, 0.35);
+  transition: all 0.2s;
+}
+
+.lp-cw-btn-book:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(139, 195, 74, 0.45);
+}
+
+.lp-cw-btn-zalo {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  margin-top: 6px;
+  transition: all 0.2s;
+}
+
+.lp-cw-btn-zalo:hover {
+  background: #e2e8f0;
+  color: #000;
+}
+
+.lp-cw-table-view {
+  display: none;
+  padding: 18px;
+  overflow-y: auto;
+  max-height: 680px;
+  background: #ffffff;
+}
+
+.lp-cw-table-view.active { display: block; }
+.lp-cw-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.lp-cw-table th { text-align: left; padding: 11px 12px; background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #475569; font-size: 10px; font-weight: 700; }
+.lp-cw-table td { padding: 11px 12px; border-bottom: 1px solid #e2e8f0; color: #334155; }
+.lp-cw-table tr:hover td { background: #f8fafc; color: #0f172a; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .lp-cw-body { flex-direction: column; height: auto; }
+  .lp-cw-map-stage { height: 460px; }
+  .lp-cw-sidebar { width: 100%; height: auto; }
+  .lp-cw-legend { display: none; }
+}
+
+  </style>
+</head>
+<body class="lp-coworking-page">
+  <div class="wrapper-container">
+                          
+                        <!-- ===== 2D INTERACTIVE SEATMAP CHO CO-WORKING SPACE (LIGHT THEME) ===== -->
+                        <div class='lp-cw-seatmap-module' id='lpCoworkingWrap'>
+                          <div class='lp-cw-header'>
+                            <div class='lp-cw-title'>
+                              <div class='lp-cw-logo'>LP
+                              <div>
+                                <h3>Lifeplaza Co-working Space</h3>
+                                <p>Sơ đồ mặt bằng tương tác 2D • Nguyễn Hoàng &amp; Trần Bình</p>
+                              
+                            
+                            <div class='lp-cw-tabs'>
+                              <button class='lp-cw-tab-btn active' id='lpCwTabMap' onclick='lpCwSwitchTab("map")'>2D SEATMAP</button>
+                              <button class='lp-cw-tab-btn' id='lpCwTabTable' onclick='lpCwSwitchTab("table")'>BẢNG GIÁ &amp; PHÒNG</button>
+                            
+                            <div class='lp-cw-actions'>
+                              <button class='lp-cw-btn-toggle active' id='lpCwToggleLabels' onclick='lpCwToggleLabels()'>🏷️ Hiện tên phòng</button>
+                              <button class='lp-cw-btn-toggle' id='lpCwToggleBg' onclick='lpCwToggleBg()'>🖼️ Bản vẽ gốc</button>
+                              <button class='lp-cw-btn-toggle' onclick='lpCwToggleFullscreen()'>⛶ Toàn màn hình</button>
+                            
+                          
+
+                          <div class='lp-cw-body' id='lpCwMainBody'>
+                            <div class='lp-cw-map-stage' id='lpCwMapStage'>
+                              <div class='lp-cw-map-wrapper' id='lpCwMapWrapper'>
+                                <svg class='lp-cw-svg' id='lpCwSvg' viewBox='0 0 1024 568' width='1024' height='568'>
+                                  <image id='lpSeatmapFloorImg' href='floorplan.jpg' x='0' y='0' width='1024' height='568' opacity='0.95' preserveAspectRatio='none' />
+                                  <g id='lpCwZonesContainer'></g>
+                                  <g id='lpCwLabelsContainer'></g>
+                                </svg>
+                              
+                              <div class='lp-cw-tooltip' id='lpCwTooltip'>
+                                <div class='tt-title' id='lpCwTtTitle'>Phòng họp
+                                <div id='lpCwTtInfo' style='color:#cbd5e1;'>
+                                <div class='tt-price' id='lpCwTtPrice'>
+                              
+                              <div class='lp-cw-map-ctrls'>
+                                <button class='lp-cw-ctrl-btn' onclick='lpCwZoom(0.2)' title='Phóng to'>+</button>
+                                <button class='lp-cw-ctrl-btn' onclick='lpCwZoom(-0.2)' title='Thu nhỏ'>−</button>
+                                <button class='lp-cw-ctrl-btn' onclick='lpCwResetView()' title='Đặt lại góc nhìn'>⟲</button>
+                              
+                              <div class='lp-cw-legend'>
+                                <div class='lp-cw-legend-item'><span class='lp-cw-legend-dot' style='background:#f59e0b;'></span> Phòng họp
+                                <div class='lp-cw-legend-item'><span class='lp-cw-legend-dot' style='background:#0284c7;'></span> Văn phòng riêng
+                                <div class='lp-cw-legend-item'><span class='lp-cw-legend-dot' style='background:#8b5cf6;'></span> Bàn Hot Desk
+                                <div class='lp-cw-legend-item'><span class='lp-cw-legend-dot' style='background:#10b981;'></span> Tiện ích
+                                <div class='lp-cw-legend-item'><span class='lp-cw-legend-dot' style='background:#64748b;'></span> Đã thuê
+                              
+                            
+
+                            <aside class='lp-cw-sidebar'>
+                              <div class='lp-cw-sec'>
+                                <div class='lp-cw-sec-title'>
+                                  <span>Bộ lọc không gian</span>
+                                  <span id='lpCwFilterCount' style='color:#2e7d32; font-size:10px; font-weight:700;'>Tất cả</span>
+                                
+                                <div class='lp-cw-chips' id='lpCwCatChips'>
+                                  <button class='lp-cw-chip active' data-cat='all' onclick='lpCwSetCat("all")'>Tất cả</button>
+                                  <button class='lp-cw-chip' data-cat='meeting' onclick='lpCwSetCat("meeting")'>Phòng họp</button>
+                                  <button class='lp-cw-chip' data-cat='po' onclick='lpCwSetCat("po")'>Văn phòng riêng</button>
+                                  <button class='lp-cw-chip' data-cat='hotdesk' onclick='lpCwSetCat("hotdesk")'>Bàn làm việc</button>
+                                  <button class='lp-cw-chip' data-cat='amenity' onclick='lpCwSetCat("amenity")'>Tiện ích</button>
+                                
+                                <div style='margin-top:8px;' class='lp-cw-chips' id='lpCwStatusChips'>
+                                  <button class='lp-cw-chip active' data-st='all' onclick='lpCwSetStatus("all")'>Tất cả</button>
+                                  <button class='lp-cw-chip' data-st='available' onclick='lpCwSetStatus("available")'>🟢 Còn trống</button>
+                                  <button class='lp-cw-chip' data-st='occupied' onclick='lpCwSetStatus("occupied")'>⚪ Đã thuê</button>
+                                
+                                <div class='lp-cw-stats'>
+                                  <div class='lp-cw-stat-box'><div class='lp-cw-stat-num' id='lpCwStatTotal'>32<div class='lp-cw-stat-lbl'>Tổng vị trí
+                                  <div class='lp-cw-stat-box'><div class='lp-cw-stat-num' style='color:#2e7d32;' id='lpCwStatAvail'>26<div class='lp-cw-stat-lbl'>Còn trống
+                                  <div class='lp-cw-stat-box'><div class='lp-cw-stat-num' style='color:#64748b;' id='lpCwStatOcc'>6<div class='lp-cw-stat-lbl'>Đã thuê
+                                
+                              
+
+                              <div class='lp-cw-detail-sec'>
+                                <div class='lp-cw-empty' id='lpCwEmptyState'>
+                                  <div style='font-size:32px; margin-bottom:8px;'>📍
+                                  <div style='font-weight:700; color:#0f172a; font-size:14px;'>Chưa chọn khu vực
+                                  <div style='font-size:11px; margin-top:4px; color:#64748b;'>Click vào bất kỳ phòng họp hoặc vị trí bàn để xem chi tiết &amp; báo giá.
+                                
+
+                                <div class='lp-cw-card-detail' id='lpCwActiveCard'>
+                                  <div style='display:flex; justify-content:space-between; align-items:flex-start;'>
+                                    <div>
+                                      <div class='lp-cw-zone-code' id='lpCwCardCode'>MR-JUPITER
+                                      <h4 class='lp-cw-zone-name' id='lpCwCardName'>Phòng họp JUPITER</h4>
+                                    
+                                    <div class='lp-cw-pill avail' id='lpCwCardStatus'>Còn trống
+                                  
+                                  <div class='lp-cw-metrics'>
+                                    <div class='lp-cw-metric'><div class='lp-cw-metric-lbl'>Sức chứa<div class='lp-cw-metric-val' id='lpCwCardCap'>16 người
+                                    <div class='lp-cw-metric'><div class='lp-cw-metric-lbl'>Diện tích<div class='lp-cw-metric-val' id='lpCwCardArea'>38 m²
+                                  
+                                  <div class='lp-cw-price-box'>
+                                    <div class='lp-cw-price-lbl'>Giá thuê niêm yết
+                                    <div class='lp-cw-price-main' id='lpCwCardPriceMain'>350.000đ / giờ
+                                    <div class='lp-cw-price-sub' id='lpCwCardPriceSub'>Gói trọn ngày: 2.200.000đ
+                                  
+                                  <div style='font-size:11px; color:#475569; line-height:1.5;' id='lpCwCardDesc'>
+                                  <div style='margin-top:auto;'>
+                                    <button class='lp-cw-btn-book' onclick='lpCwOpenBooking()'>ĐẶT CHỖ / NHẬN BÁO GIÁ</button>
+                                    <a class='lp-cw-btn-zalo' href='https://zalo.me' target='_blank'>💬 Chat Zalo tư vấn trực tiếp</a>
+                                  
+                                
+                              
+                            </aside>
+                          
+
+                          <div class='lp-cw-table-view' id='lpCwTableView'>
+                            <table class='lp-cw-table'>
+                              <thead>
+                                <tr>
+                                  <th>MÃ</th>
+                                  <th>TÊN PHÒNG / KHU VỰC</th>
+                                  <th>LOẠI</th>
+                                  <th>SỨC CHỨA</th>
+                                  <th>DIỆN TÍCH</th>
+                                  <th>GIÁ THUÊ</th>
+                                  <th>TRẠNG THÁI</th>
+                                </tr>
+                              </thead>
+                              <tbody id='lpCwTableBody'></tbody>
+                            </table>
+                          
+                        
+
+                        
+                        
+                          
+                        
+                      
+                        <div class='post-body'>
+                      
+
+  </div>
+      
+    <script>
+    
+    (function() {
+      var ZONES = [
+        { id:'jupiter', name:'Phòng họp JUPITER', code:'MR-JUPITER', category:'meeting', type:'rect', coords:{x:535, y:172, w:82, h:48}, cap:'16 - 20 người', area:'38 m²', priceMain:'350.000đ / giờ', priceSub:'Gói trọn ngày: 2.200.000đ', status:'available', desc:'Phòng hội nghị VIP quy mô lớn nhất tại Lifeplaza Co-working, trang bị màn hình 75 inch 4K, hệ thống họp trực tuyến Polycom và cách âm tiêu chuẩn.' },
+        { id:'neptune', name:'Phòng họp NEPTUNE', code:'MR-NEPTUNE', category:'meeting', type:'rect', coords:{x:494, y:254, w:34, h:44}, cap:'6 - 8 người', area:'18 m²', priceMain:'200.000đ / giờ', priceSub:'Gói trọn ngày: 1.200.000đ', status:'available', desc:'Phòng họp cỡ vừa trang bị TV 55 inch kết nối HDMI/AirPlay, bảng kính viết bút lông và điều hòa riêng.' },
+        { id:'uranus', name:'Phòng họp URANUS', code:'MR-URANUS', category:'meeting', type:'rect', coords:{x:805, y:260, w:36, h:44}, cap:'6 - 8 người', area:'18 m²', priceMain:'200.000đ / giờ', priceSub:'Gói trọn ngày: 1.200.000đ', status:'occupied', desc:'Phòng họp chi nhánh Cánh Đông (Trần Bình), hiện đang có đối tác sử dụng trong tuần.' },
+        { id:'meeting_small', name:'Phòng họp thảo luận nhỏ', code:'MR-SMALL-01', category:'meeting', type:'rect', coords:{x:382, y:368, w:28, h:32}, cap:'3 - 4 người', area:'10 m²', priceMain:'120.000đ / giờ', priceSub:'Gói 4 giờ: 400.000đ', status:'available', desc:'Không gian họp kín nhỏ gọn lý tưởng cho thảo luận nhóm dự án hoặc phỏng vấn 1-1.' },
+        { id:'hotdesk_flower', name:'Cụm Bàn Hot Desk Cánh Hoa', code:'HD-LOTUS-CLUSTER', category:'hotdesk', type:'polygon', points:'535,232 600,232 612,275 580,318 535,318 522,275', cap:'12 - 18 chỗ ngồi', area:'55 m²', priceMain:'35.000đ / giờ', priceSub:'Thẻ tháng: 1.800.000đ / chỗ', status:'available', desc:'Cụm bàn module lục giác tại trung tâm sảnh, ghế công thái học, ánh sáng tự nhiên và sạc âm bàn.' },
+        { id:'hotdesk_west', name:'Khu làm việc mở Cánh Tây (Nguyễn Hoàng)', code:'HD-OPEN-WEST', category:'hotdesk', type:'rect', coords:{x:175, y:220, w:60, h:140}, cap:'16 vị trí ngồi', area:'48 m²', priceMain:'1.600.000đ / tháng', priceSub:'Thẻ ngày: 150.000đ / ngày', status:'available', desc:'Khu vực làm việc mở yên tĩnh, view nhìn ra mặt đường Nguyễn Hoàng.' },
+        { id:'hotdesk_east', name:'Khu làm việc mở Cánh Đông (Trần Bình)', code:'HD-OPEN-EAST', category:'hotdesk', type:'polygon', points:'675,145 770,240 735,275 640,180', cap:'20 vị trí ngồi', area:'62 m²', priceMain:'1.600.000đ / tháng', priceSub:'Thẻ ngày: 150.000đ / ngày', status:'available', desc:'Khu làm việc mở năng động, gần quầy Phonebooth và lối ra ban công Sky Garden.' },
+        { id:'po16', name:'Văn phòng riêng PO16', code:'PO-16', category:'po', type:'rect', coords:{x:380, y:182, w:26, h:36}, cap:'3 - 4 nhân sự', area:'12 m²', priceMain:'7.500.000đ / tháng', priceSub:'Hợp đồng từ 6 tháng', status:'occupied', desc:'Văn phòng riêng biệt khóa thẻ từ bảo mật tuyệt đối.' },
+        { id:'po17', name:'Văn phòng riêng PO17', code:'PO-17', category:'po', type:'rect', coords:{x:409, y:182, w:26, h:36}, cap:'3 - 4 nhân sự', area:'12 m²', priceMain:'7.500.000đ / tháng', priceSub:'Hợp đồng từ 6 tháng', status:'available', desc:'Văn phòng setup sẵn bàn ghế chỉ việc mang laptop vào làm việc.' },
+        { id:'po18', name:'Văn phòng riêng PO18', code:'PO-18', category:'po', type:'rect', coords:{x:438, y:182, w:26, h:36}, cap:'3 - 4 nhân sự', area:'12 m²', priceMain:'7.500.000đ / tháng', priceSub:'Hợp đồng linh hoạt', status:'available', desc:'Văn phòng tối ưu cho startup và doanh nghiệp trẻ.' },
+        { id:'po19', name:'Văn phòng riêng PO19', code:'PO-19', category:'po', type:'rect', coords:{x:467, y:182, w:24, h:36}, cap:'3 nhân sự', area:'10 m²', priceMain:'6.500.000đ / tháng', priceSub:'Trọn gói điện nước wifi', status:'available', desc:'Văn phòng riêng ấm cúng tại trung tâm dãy phía Bắc.' },
+        { id:'po20', name:'Văn phòng riêng PO20', code:'PO-20', category:'po', type:'rect', coords:{x:494, y:182, w:20, h:36}, cap:'2 nhân sự', area:'8 m²', priceMain:'5.500.000đ / tháng', priceSub:'Hợp đồng từ 3 tháng', status:'occupied', desc:'Phòng làm việc mini 2 người đang có khách thuê.' },
+        { id:'po21', name:'Văn phòng riêng PO21', code:'PO-21', category:'po', type:'rect', coords:{x:516, y:182, w:18, h:36}, cap:'2 nhân sự', area:'8 m²', priceMain:'5.500.000đ / tháng', priceSub:'Hợp đồng từ 3 tháng', status:'available', desc:'Phòng mini 2 chỗ cạnh phòng họp VIP Jupiter.' },
+        { id:'po24', name:'Văn phòng riêng PO24', code:'PO-24', category:'po', type:'rect', coords:{x:445, y:236, w:22, h:24}, cap:'2 - 3 nhân sự', area:'9 m²', priceMain:'6.000.000đ / tháng', priceSub:'Trọn gói tiện ích', status:'available', desc:'Văn phòng phân khu trung tâm sảnh.' },
+        { id:'po25', name:'Văn phòng riêng PO25', code:'PO-25', category:'po', type:'rect', coords:{x:445, y:263, w:22, h:24}, cap:'2 - 3 nhân sự', area:'9 m²', priceMain:'6.000.000đ / tháng', priceSub:'Trọn gói tiện ích', status:'available', desc:'Phòng làm việc riêng tư cho nhóm công nghệ nhỏ.' },
+        { id:'po26', name:'Văn phòng riêng PO26', code:'PO-26', category:'po', type:'rect', coords:{x:445, y:290, w:22, h:24}, cap:'2 - 3 nhân sự', area:'9 m²', priceMain:'6.000.000đ / tháng', priceSub:'Trọn gói tiện ích', status:'occupied', desc:'Đã có khách thuê cố định.' },
+        { id:'po27', name:'Văn phòng riêng PO27', code:'PO-27', category:'po', type:'rect', coords:{x:470, y:236, w:22, h:24}, cap:'2 - 3 nhân sự', area:'9 m²', priceMain:'6.000.000đ / tháng', priceSub:'Trọn gói dịch vụ', status:'available', desc:'Văn phòng view hướng sảnh trung tâm.' },
+        { id:'po28', name:'Văn phòng riêng PO28', code:'PO-28', category:'po', type:'rect', coords:{x:470, y:263, w:22, h:24}, cap:'2 - 3 nhân sự', area:'9 m²', priceMain:'6.000.000đ / tháng', priceSub:'Trọn gói dịch vụ', status:'available', desc:'Văn phòng setup sẵn, hỗ trợ lễ tân tiếp khách.' },
+        { id:'po34', name:'Văn phòng riêng PO34', code:'PO-34', category:'po', type:'rect', coords:{x:492, y:340, w:36, h:26}, cap:'4 - 5 nhân sự', area:'14 m²', priceMain:'9.000.000đ / tháng', priceSub:'Tặng 2 giờ họp miễn phí', status:'available', desc:'Văn phòng rộng rãi, bàn giám đốc và nhân viên.' },
+        { id:'po35', name:'Văn phòng riêng PO35', code:'PO-35', category:'po', type:'rect', coords:{x:492, y:312, w:36, h:26}, cap:'4 - 5 nhân sự', area:'14 m²', priceMain:'9.000.000đ / tháng', priceSub:'Tặng 2 giờ họp miễn phí', status:'occupied', desc:'Đang có khách thuê.' },
+        { id:'po40', name:'Văn phòng riêng PO40', code:'PO-40', category:'po', type:'rect', coords:{x:450, y:382, w:40, h:44}, cap:'6 - 7 nhân sự', area:'18 m²', priceMain:'11.500.000đ / tháng', priceSub:'Tặng 4 giờ họp miễn phí', status:'available', desc:'Văn phòng quy mô vừa, riêng tư và tách biệt.' },
+        { id:'po41', name:'Văn phòng riêng PO41', code:'PO-41', category:'po', type:'rect', coords:{x:450, y:430, w:40, h:40}, cap:'6 nhân sự', area:'16 m²', priceMain:'10.500.000đ / tháng', priceSub:'Tặng 3 giờ họp miễn phí', status:'available', desc:'Văn phòng phía Nam yên tĩnh, ánh sáng dịu.' },
+        { id:'po44', name:'Văn phòng VIP PO44 (Căn góc)', code:'PO-44-VIP', category:'po', type:'rect', coords:{x:588, y:455, w:64, h:54}, cap:'8 - 12 nhân sự', area:'28 m²', priceMain:'18.000.000đ / tháng', priceSub:'Tặng 6 giờ họp phòng VIP', status:'available', desc:'Văn phòng góc VIP quy mô lớn nhất cho doanh nghiệp từ 8-12 người cạnh sảnh thang máy.' },
+        { id:'po01', name:'Văn phòng riêng PO01', code:'PO-01', category:'po', type:'rect', coords:{x:645, y:375, w:24, h:20}, cap:'2 nhân sự', area:'7 m²', priceMain:'5.000.000đ / tháng', priceSub:'Trọn gói dịch vụ', status:'available', desc:'Văn phòng nhỏ 2 người ngay cạnh sảnh thang máy Đông.' },
+        { id:'po04', name:'Văn phòng riêng PO04', code:'PO-04', category:'po', type:'polygon', points:'695,355 722,372 710,392 683,375', cap:'3 - 4 nhân sự', area:'11 m²', priceMain:'7.000.000đ / tháng', priceSub:'Trọn gói dịch vụ', status:'occupied', desc:'Văn phòng dọc hành lang Trần Bình.' },
+        { id:'po05', name:'Văn phòng riêng PO05', code:'PO-05', category:'po', type:'polygon', points:'715,340 742,357 730,377 703,360', cap:'3 - 4 nhân sự', area:'11 m²', priceMain:'7.000.000đ / tháng', priceSub:'Trọn gói dịch vụ', status:'available', desc:'Văn phòng tiện nghi nhìn ra hành lang cây xanh.' },
+        { id:'po14', name:'Văn phòng riêng PO14', code:'PO-14', category:'po', type:'polygon', points:'820,165 855,188 840,208 805,185', cap:'4 - 5 nhân sự', area:'14 m²', priceMain:'9.000.000đ / tháng', priceSub:'Tặng 2 giờ họp', status:'available', desc:'Văn phòng nhánh Đông Bắc view đường Trần Bình.' },
+        { id:'pantry', name:'Quầy Pantry & Coffee Bar', code:'AM-PANTRY', category:'amenity', type:'rect', coords:{x:618, y:285, w:38, h:32}, cap:'Khu vực tự do', area:'25 m²', priceMain:'Miễn phí cho thành viên', priceSub:'Trà, Cà phê rang xay & Nước RO', status:'available', desc:'Quầy cafe hạt pha máy, trà thảo mộc, lò vi sóng và tủ lạnh.' },
+        { id:'skygarden', name:'Sky Garden (Vườn trên cao)', code:'AM-GARDEN', category:'amenity', type:'polygon', points:'665,295 705,325 680,360 655,335', cap:'Khu vực ngoài trời', area:'30 m²', priceMain:'Miễn phí cho thành viên', priceSub:'Khu thư giãn & hút thuốc', status:'available', desc:'Góc vườn xanh thư thái giữa lòng co-working.' },
+        { id:'phonebooth', name:'Buồng Phonebooth cách âm', code:'AM-PHONEBOOTH', category:'amenity', type:'polygon', points:'765,125 810,150 790,185 745,160', cap:'1 - 2 người', area:'15 m²', priceMain:'Miễn phí cho thành viên', priceSub:'Họp online & gọi điện thoại', status:'available', desc:'Mút tiêu âm bảo mật tuyệt đối cho cuộc gọi khách hàng.' },
+        { id:'guest_lounge', name:'Khu vực tiếp khách (Lounge)', code:'AM-LOUNGE', category:'amenity', type:'rect', coords:{x:615, y:228, w:45, h:28}, cap:'8 - 10 khách', area:'22 m²', priceMain:'Miễn phí', priceSub:'Dành cho khách ghé thăm', status:'available', desc:'Sofa sang trọng đón tiếp đối tác và phỏng vấn.' },
+        { id:'reception', name:'Quầy Lễ tân', code:'AM-RECEPTION', category:'amenity', type:'rect', coords:{x:615, y:258, w:35, h:24}, cap:'Nhân viên trực', area:'12 m²', priceMain:'Dịch vụ tòa nhà', priceSub:'8:00 - 18:00 hàng ngày', status:'available', desc:'Đội ngũ lễ tân chuyên nghiệp hỗ trợ nhận bưu phẩm và chỉ dẫn.' }
+      ];
+
+      var activeCat = 'all';
+      var activeSt = 'all';
+      var selId = null;
+      var showLabels = true;
+      var showBg = true;
+      var zoom = 1, px = 0, py = 0, isDrag = false, sx = 0, sy = 0;
+
+      function initSeatmap() {
+        var isCoworking = window.location.pathname.toLowerCase().indexOf('co-working') !== -1 ||
+                          document.title.toLowerCase().indexOf('co-working') !== -1 ||
+                          document.getElementById('lpCoworkingWrap') !== null;
+        if (isCoworking) {
+          document.body.classList.add('lp-coworking-page');
+          var sb = document.getElementById('sidebar');
+          if (sb) { sb.style.display = 'none'; }
+          var grid = document.querySelector('.lp-grid');
+          if (grid) { grid.style.display = 'block'; }
+          var content = document.getElementById('content');
+          if (content) { content.style.maxWidth = '1750px'; }
+        }
+
+        var wrap = document.getElementById('lpCoworkingWrap');
+        if (!wrap) return;
+
+        // Auto-switch SVG image to high-res Blogger post image if available
+        var origImg = document.querySelector('.lp-cw-raw-body img, .lp-single-post .post-body img');
+        if (origImg && origImg.src) {
+          var svgImg = document.getElementById('lpSeatmapFloorImg');
+          if (svgImg) svgImg.setAttribute('href', origImg.src);
+        }
+
+        renderZones();
+        renderStats();
+        renderTable();
+        fitMap();
+        bindPanZoom();
+      }
+
+      function renderZones() {
+        var zc = document.getElementById('lpCwZonesContainer');
+        var lc = document.getElementById('lpCwLabelsContainer');
+        if (!zc || !lc) return;
+        zc.innerHTML = ''; lc.innerHTML = '';
+
+        ZONES.forEach(function(z) {
+          var el, cx = 0, cy = 0;
+          if (z.type === 'rect') {
+            el = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            el.setAttribute('x', z.coords.x);
+            el.setAttribute('y', z.coords.y);
+            el.setAttribute('width', z.coords.w);
+            el.setAttribute('height', z.coords.h);
+            el.setAttribute('rx', '3');
+            cx = z.coords.x + z.coords.w / 2;
+            cy = z.coords.y + z.coords.h / 2;
+          } else {
+            el = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            el.setAttribute('points', z.points);
+            var pts = z.points.split(' ').map(function(p){ return p.split(',').map(Number); });
+            cx = pts.reduce(function(s,p){ return s + p[0]; }, 0) / pts.length;
+            cy = pts.reduce(function(s,p){ return s + p[1]; }, 0) / pts.length;
+          }
+
+          el.classList.add('lp-cw-zone', 'cat-' + z.category);
+          if (z.status === 'occupied') el.classList.add('status-occupied');
+          el.setAttribute('data-id', z.id);
+
+          el.addEventListener('mouseenter', function(e){ showTooltip(e, z); });
+          el.addEventListener('mousemove', moveTooltip);
+          el.addEventListener('mouseleave', hideTooltip);
+          el.addEventListener('click', function(){ selectZone(z.id); });
+
+          zc.appendChild(el);
+
+          var tg = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          tg.classList.add('lp-cw-lbl-grp');
+          tg.setAttribute('data-lbl-id', z.id);
+
+          var txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          txt.setAttribute('x', cx);
+          txt.setAttribute('y', cy);
+          txt.classList.add('lp-cw-label');
+          var code = z.code;
+          if (z.id === 'jupiter') code = 'JUPITER';
+          else if (z.id === 'neptune') code = 'NEPTUNE';
+          else if (z.id === 'uranus') code = 'URANUS';
+          else if (z.id === 'hotdesk_flower') code = 'HOT DESK';
+          else if (z.id === 'pantry') code = 'PANTRY';
+          else if (z.id === 'skygarden') code = 'GARDEN';
+          else if (z.id === 'reception') code = 'LỄ TÂN';
+          txt.textContent = code;
+          tg.appendChild(txt);
+          lc.appendChild(tg);
+        });
+        applyFilter();
+      }
+
+      function showTooltip(e, z) {
+        var tt = document.getElementById('lpCwTooltip');
+        if (!tt) return;
+        document.getElementById('lpCwTtTitle').textContent = z.name;
+        document.getElementById('lpCwTtInfo').textContent = z.cap + ' • ' + z.area;
+        document.getElementById('lpCwTtPrice').textContent = z.priceMain;
+        posTooltip(e);
+        tt.classList.add('visible');
+      }
+
+      function moveTooltip(e) { posTooltip(e); }
+      function hideTooltip() { var tt = document.getElementById('lpCwTooltip'); if(tt) tt.classList.remove('visible'); }
+
+      function posTooltip(e) {
+        var stage = document.getElementById('lpCwMapStage');
+        var tt = document.getElementById('lpCwTooltip');
+        if (!stage || !tt) return;
+        var r = stage.getBoundingClientRect();
+        tt.style.left = (e.clientX - r.left) + 'px';
+        tt.style.top = (e.clientY - r.top) + 'px';
+      }
+
+      function selectZone(id) {
+        selId = id;
+        var z = ZONES.find(function(item){ return item.id === id; });
+        if (!z) return;
+
+        document.querySelectorAll('.lp-cw-zone').forEach(function(el){
+          el.classList.toggle('selected', el.getAttribute('data-id') === id);
+        });
+
+        var emp = document.getElementById('lpCwEmptyState');
+        var card = document.getElementById('lpCwActiveCard');
+        if (emp) emp.style.display = 'none';
+        if (card) {
+          card.style.display = 'flex';
+          document.getElementById('lpCwCardCode').textContent = z.code;
+          document.getElementById('lpCwCardName').textContent = z.name;
+          var pill = document.getElementById('lpCwCardStatus');
+          pill.className = 'lp-cw-pill ' + (z.status === 'available' ? 'avail' : 'occ');
+          pill.textContent = z.status === 'available' ? '🟢 Còn trống' : '⚪ Đã thuê';
+          document.getElementById('lpCwCardCap').textContent = z.cap;
+          document.getElementById('lpCwCardArea').textContent = z.area;
+          document.getElementById('lpCwCardPriceMain').textContent = z.priceMain;
+          document.getElementById('lpCwCardPriceSub').textContent = z.priceSub;
+          document.getElementById('lpCwCardDesc').textContent = z.desc;
+        }
+      }
+
+      window.lpCwSetCat = function(c) {
+        activeCat = c;
+        document.querySelectorAll('#lpCwCatChips .lp-cw-chip').forEach(function(b){ b.classList.toggle('active', b.dataset.cat === c); });
+        applyFilter();
+      };
+
+      window.lpCwSetStatus = function(s) {
+        activeSt = s;
+        document.querySelectorAll('#lpCwStatusChips .lp-cw-chip').forEach(function(b){ b.classList.toggle('active', b.dataset.st === s); });
+        applyFilter();
+      };
+
+      function applyFilter() {
+        var count = 0;
+        ZONES.forEach(function(z) {
+          var mCat = (activeCat === 'all') || (z.category === activeCat);
+          var mSt = (activeSt === 'all') || (z.status === activeSt);
+          var vis = mCat && mSt;
+
+          var el = document.querySelector('.lp-cw-zone[data-id="'+z.id+'"]');
+          var lbl = document.querySelector('.lp-cw-lbl-grp[data-lbl-id="'+z.id+'"]');
+          if (el) { el.style.display = vis ? '' : 'none'; if(vis) count++; }
+          if (lbl) { lbl.style.display = (vis && showLabels) ? '' : 'none'; }
+        });
+        var cntEl = document.getElementById('lpCwFilterCount');
+        if (cntEl) cntEl.textContent = 'Hiển thị ' + count + ' vị trí';
+      }
+
+      function renderStats() {
+        var tot = ZONES.length;
+        var av = ZONES.filter(function(z){ return z.status === 'available'; }).length;
+        var stT = document.getElementById('lpCwStatTotal');
+        var stA = document.getElementById('lpCwStatAvail');
+        var stO = document.getElementById('lpCwStatOcc');
+        if (stT) stT.textContent = tot;
+        if (stA) stA.textContent = av;
+        if (stO) stO.textContent = (tot - av);
+      }
+
+      function renderTable() {
+        var tb = document.getElementById('lpCwTableBody');
+        if (!tb) return;
+        tb.innerHTML = '';
+        var cats = { meeting:'Phòng họp', po:'Văn phòng riêng', hotdesk:'Bàn làm việc', amenity:'Tiện ích' };
+        ZONES.forEach(function(z) {
+          var tr = document.createElement('tr');
+          tr.onclick = function() { lpCwSwitchTab('map'); selectZone(z.id); };
+          var st = z.status === 'available' ? '<span style="color:#2e7d32;font-weight:700;">● Còn trống</span>' : '<span style="color:#64748b;">● Đã thuê</span>';
+          tr.innerHTML = '<td><strong>'+z.code+'</strong></td><td>'+z.name+'</td><td>'+(cats[z.category]||z.category)+'</td><td>'+z.cap+'</td><td>'+z.area+'</td><td style="color:#2e7d32;font-weight:700;">'+z.priceMain+'</td><td>'+st+'</td>';
+          tb.appendChild(tr);
+        });
+      }
+
+      function bindPanZoom() {
+        var stage = document.getElementById('lpCwMapStage');
+        if (!stage) return;
+
+        stage.addEventListener('wheel', function(e) {
+          e.preventDefault();
+          lpCwZoom(e.deltaY < 0 ? 0.15 : -0.15);
+        }, { passive: false });
+
+        stage.addEventListener('mousedown', function(e) {
+          if (e.target.closest('.lp-cw-ctrl-btn') || e.target.closest('.lp-cw-legend')) return;
+          isDrag = true;
+          sx = e.clientX - px;
+          sy = e.clientY - py;
+        });
+
+        window.addEventListener('mousemove', function(e) {
+          if (!isDrag) return;
+          px = e.clientX - sx;
+          py = e.clientY - sy;
+          updateTransform();
+        });
+
+        window.addEventListener('mouseup', function(){ isDrag = false; });
+      }
+
+      window.lpCwZoom = function(d) {
+        zoom = Math.min(Math.max(zoom + d, 0.6), 3.0);
+        updateTransform();
+      };
+
+      window.lpCwResetView = function() { fitMap(); };
+
+      function fitMap() {
+        var stage = document.getElementById('lpCwMapStage');
+        if (!stage) return;
+        var sw = stage.clientWidth || 700;
+        var sh = stage.clientHeight || 680;
+        var scale = Math.min(sw / 1024, sh / 568) * 0.95;
+        zoom = scale;
+        px = (sw - 1024 * scale) / 2;
+        py = (sh - 568 * scale) / 2;
+        updateTransform();
+      }
+
+      function updateTransform() {
+        var w = document.getElementById('lpCwMapWrapper');
+        if (w) w.style.transform = 'translate(' + px + 'px, ' + py + 'px) scale(' + zoom + ')';
+      }
+
+      window.lpCwToggleLabels = function() {
+        showLabels = !showLabels;
+        var btn = document.getElementById('lpCwToggleLabels');
+        if (btn) btn.classList.toggle('active', showLabels);
+        var lc = document.getElementById('lpCwLabelsContainer');
+        if (lc) lc.style.display = showLabels ? '' : 'none';
+      };
+
+      window.lpCwToggleBg = function() {
+        showBg = !showBg;
+        var btn = document.getElementById('lpCwToggleBg');
+        if (btn) btn.classList.toggle('active', !showBg);
+        var img = document.getElementById('lpSeatmapFloorImg');
+        if (img) img.style.opacity = showBg ? '0.95' : '0.15';
+      };
+
+      window.lpCwToggleFullscreen = function() {
+        var wrap = document.getElementById('lpCoworkingWrap');
+        if (!wrap) return;
+        wrap.classList.toggle('fullscreen-active');
+        setTimeout(fitMap, 80);
+      };
+
+      window.lpCwSwitchTab = function(t) {
+        var btnM = document.getElementById('lpCwTabMap');
+        var btnT = document.getElementById('lpCwTabTable');
+        var b = document.getElementById('lpCwMainBody');
+        var tv = document.getElementById('lpCwTableView');
+        if (t === 'map') {
+          if (btnM) btnM.classList.add('active');
+          if (btnT) btnT.classList.remove('active');
+          if (b) b.style.display = 'flex';
+          if (tv) tv.classList.remove('active');
+          setTimeout(fitMap, 50);
+        } else {
+          if (btnT) btnT.classList.add('active');
+          if (btnM) btnM.classList.remove('active');
+          if (b) b.style.display = 'none';
+          if (tv) tv.classList.add('active');
+        }
+      };
+
+      window.lpCwOpenBooking = function() {
+        var z = ZONES.find(function(item){ return item.id === selId; });
+        var zName = z ? z.name + ' (' + z.priceMain + ')' : 'Co-working Space Lifeplaza';
+        var phone = prompt('Quý khách vui lòng nhập Số Điện Thoại để nhận tư vấn và đặt lịch xem "' + zName + '":');
+        if (phone && phone.trim()) {
+          alert('Cảm ơn Quý khách!\nChúng tôi đã ghi nhận số điện thoại ' + phone + ' cho vị trí ' + zName + ' và sẽ liên hệ trong vòng 15 phút.');
+        }
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSeatmap);
+      } else {
+        initSeatmap();
+      }
+    })();
+    
+    </script>
+
+</body>
+</html>

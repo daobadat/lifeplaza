@@ -1,0 +1,2938 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='indie.xml' b:templateVersion='1.3.3' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+  <head>
+    <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+    <title><data:view.title.escaped/></title>
+    <b:include data='blog' name='all-head-content'/>
+    <link href='https://www.lifeplaza.net/favicon.ico' rel='icon' type='image/x-icon'/>
+    <link href='https://fonts.googleapis.com/icon?family=Material+Icons+Outlined' rel='stylesheet'/>
+    <link href='https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&amp;family=Noto+Sans+KR:wght@400;600;700;800&amp;display=swap' rel='stylesheet'/>
+
+    <!-- ===== GOOGLE NEWS SCHEMA MARKUP (NewsArticle JSON-LD) ===== -->
+    <b:if cond='data:view.isSingleItem'>
+      <script type='application/ld+json'>
+      {
+        &quot;@context&quot;: &quot;https://schema.org&quot;,
+        &quot;@type&quot;: &quot;NewsArticle&quot;,
+        &quot;mainEntityOfPage&quot;: {
+          &quot;@type&quot;: &quot;WebPage&quot;,
+          &quot;@id&quot;: &quot;<data:view.url.canonical.jsonEscaped/>&quot;
+        },
+        &quot;headline&quot;: &quot;<data:view.title.jsonEscaped/>&quot;,
+        &quot;description&quot;: &quot;<data:view.description.jsonEscaped/>&quot;,
+        &quot;datePublished&quot;: &quot;<data:post.date.iso8601/>&quot;,
+        &quot;dateModified&quot;: &quot;<data:post.date.iso8601/>&quot;,
+        &quot;publisher&quot;: {
+          &quot;@type&quot;: &quot;Organization&quot;,
+          &quot;name&quot;: &quot;Lifeplaza&quot;,
+          &quot;logo&quot;: {
+            &quot;@type&quot;: &quot;ImageObject&quot;,
+            &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/a/AVvXsEimZpVMLBOwAuZRLhO94AqNQcX1fswtzjZiJRr_IgLlvHpaLTlrJTcmys2Oag1gIWt10o7z611v3m1QJ3qfwl8g_zSWtj9IeYKTxQJZV3ih4Hp1iP-Y96ZH3yy6XpbcYyWo_D0zb1GNyt6HgXJXy5ZiEmLX4JaZuhPtprdob3MKZWPnd8xM6nNNyiI5rjk=s320&quot;
+          }
+        },
+        &quot;author&quot;: {
+          &quot;@type&quot;: &quot;Organization&quot;,
+          &quot;name&quot;: &quot;Lifeplaza Editorial Team / 라이프플라자 편집국&quot;
+        }
+      }
+      </script>
+    </b:if>
+
+    <b:skin version='1.3.3'><![CDATA[
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip;width:100%}
+body{font-family:'Noto Sans','Noto Sans KR','Segoe UI',Arial,sans-serif;background:#eeeeee;color:#333;font-size:16px;text-align:left;padding-top:0 !important;margin-top:0 !important}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+ul,ol{list-style:none;padding:0;margin:0}
+
+/* ===== READING PROGRESS BAR ===== */
+#lp-reading-progress-bar { position: fixed; top: 0; left: 0; height: 4px; background: linear-gradient(90deg, #8BC34A, #7CB34A); z-index: 10000; width: 0%; transition: width 0.1s ease-out; }
+
+/* ===== EDITORIAL & SAPO BOX (NEWSROOM STYLES) ===== */
+.lp-sapo-box { background: #f8fafc; border-left: 4px solid #8BC34A; padding: 14px 18px; margin: 0 0 20px 0; border-radius: 0 4px 4px 0; font-size: 16px; font-weight: 600; line-height: 1.6; color: #1e293b; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+.lp-editorial-badge { display: inline-flex; align-items: center; gap: 6px; background: #1e293b; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+.lp-editorial-badge::before { content: "📰"; font-size: 12px; }
+
+#navbar-iframe { display: none !important; height: 0 !important; visibility: hidden !important; }
+
+/* ===== STICKY NAVBAR ===== */
+#lp-sticky-group { position: -webkit-sticky; position: sticky; top: 0; z-index: 999; transition: box-shadow 0.3s ease; }
+body.scrolled #lp-sticky-group { box-shadow: 0 4px 15px rgba(0,0,0,0.25); }
+#header { background: #fff; margin: 0 !important; padding: 6px 0 !important; max-height: 150px; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.3s ease; opacity: 1; }
+body.scrolled #header { max-height: 0; padding-top: 0 !important; padding-bottom: 0 !important; opacity: 0; }
+
+/* ===== LAYOUT ===== */
+.lp-wrap{max-width:1650px;margin:0 auto;padding:0 20px}
+
+/* ===== TOPBAR ===== */
+.lp-topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lp-logo-group{display:flex;align-items:center;gap:15px}
+.lp-header-date{font-size:14px;color:#555;font-weight:500;border-left:1px solid #ddd;padding-left:15px;white-space:nowrap}
+@media(max-width:768px){.lp-header-date{display:none!important}}
+#blog-title{font-size:26px;font-weight:800;margin:0;padding-bottom:0;line-height:1}
+#blog-title a{text-decoration:none}
+#blog-title img{height:45px!important;width:auto;display:block}
+#description{display:none}
+.lp-search-wrap{display:flex;align-items:center;gap:6px;flex:1;max-width:400px}
+.lp-search-box{position:relative;flex:1}
+.lp-search-box input{width:100%;padding:7px 34px 7px 10px;border:1px solid #ccc;font-size:15px;outline:none;background:#fafafa;font-family:inherit}
+.lp-search-box input:focus{border-color:#8BC34A}
+.lp-search-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#888;font-size:15px;padding:0}
+.lp-lang-flags{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.lp-flag-btn{display:inline-flex;align-items:center;justify-content:center;border:2px solid rgba(0,0,0,.12);border-radius:2px;overflow:hidden;cursor:pointer;background:none;padding:0;transition:border-color .2s,transform .2s;width:50px;height:36px}
+.lp-flag-btn:hover{border-color:#8BC34A;transform:scale(1.08)}
+.lp-flag-btn.lp-lang-active{border-color:#8BC34A!important;box-shadow:0 0 0 2px rgba(139,195,74,.4)}
+.lp-flag-btn img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ===== NAV (Dropdown Menu) ===== */
+#lp-nav{background:#8BC34A;margin:0;padding:0;position:relative;z-index:200}
+#lp-nav .lp-wrap{position:static;display:flex;align-items:center}
+#lp-home-btn{display:none;align-items:center;justify-content:center;color:#fff!important;padding:8px 10px!important;flex-shrink:0!important;text-decoration:none!important}
+#lp-home-btn svg{display:block!important;width:20px;height:20px}
+#lp-nav ul#lp-menu{display:flex;overflow:visible;margin:0;padding:0 10px;list-style:none;justify-content:space-between;flex:1}
+#lp-nav ul#lp-menu::-webkit-scrollbar{height:3px}
+
+#lp-menu > li{position:relative;text-align:center;flex:1}
+#lp-menu > li > a{display:block;padding:11px 10px;color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px;white-space:nowrap;transition:background .2s;text-transform:uppercase}
+#lp-menu > li:hover > a,#lp-menu > li > a:hover{background:rgba(0,0,0,.18);color:#fff}
+#lp-menu > li#mn-yellow:hover > a{background:#FFD200;color:#333}
+
+#lp-menu ul.lp-dropdown{
+  position:absolute;left:50%;transform:translateX(-50%);top:100%;min-width:170px;
+  background:#fff;border-radius:0 0 2px 2px;box-shadow:0 4px 12px rgba(0,0,0,.18);
+  list-style:none;padding:4px 0;margin:0;z-index:300;opacity:0;visibility:hidden;
+  transform:translateX(-50%) translateY(8px);transition:opacity .22s ease, transform .22s ease;pointer-events:none;
+}
+#lp-menu > li:hover > ul.lp-dropdown{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);pointer-events:auto;}
+#lp-menu ul.lp-dropdown li{padding:0;text-align:left}
+#lp-menu ul.lp-dropdown li a{display:block;padding:9px 18px;font-size:14px;font-weight:600;color:#333;white-space:nowrap;transition:background .15s, color .15s;}
+#lp-menu ul.lp-dropdown li:hover > a{background:#8BC34A;color:#fff}
+#lp-menu #mn-yellow ul.lp-dropdown li:hover > a{background:#FFD200;color:#333}
+#lp-menu > li.has-sub > a::after{content:' \25BE';font-size:9px;vertical-align:middle;opacity:.8;}
+
+/* ===== CONTENT AREA ===== */
+#content{max-width:1650px;margin:0 auto;padding:18px 20px 40px;text-align:left}
+.lp-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:900px){.lp-grid{grid-template-columns:3fr 1fr}}
+
+.lp-section-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.lp-section-title .bar{width:4px;height:20px;background:#8BC34A;flex-shrink:0}
+.lp-section-title h2{font-size:17px;font-weight:700;color:#333;white-space:nowrap;margin:0;padding:0;line-height:1}
+.lp-section-title .line{flex:1;height:1px;background:#d0d0d0}
+
+.lp-card{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.lp-divider>*+*{border-top:1px solid #ccc}
+
+/* ===== NEWS SLIDER ===== */
+.lp-slider{position:relative;height:580px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.15);margin-bottom:18px;background-color:#111}
+.lp-slide{position:absolute;inset:0;opacity:0;transition:none}
+.lp-slide.active{opacity:1;z-index:2}
+.lp-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;flex-shrink:0}
+.lp-slide-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 55%,transparent 100%)}
+.lp-slide-content{position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:3}
+.lp-slide-cat{display:inline-block;background:#8BC34A;color:#fff;font-size:10px;font-weight:700;padding:3px 9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.lp-slide-date{color:rgba(255,255,255,.65);font-size:11px;margin-bottom:6px}
+.lp-slide-title{color:#fff;font-size:16px;font-weight:700;line-height:1.4;overflow:hidden;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lp-slide-sub{color:rgba(255, 255, 255, 0.85);font-size:12px;line-height:1.5;overflow:hidden;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lp-slide-btn{display:inline-block;background:#8BC34A;color:#fff;font-size:11px;font-weight:600;padding:6px 14px;cursor:pointer;border:none;transition:background .2s}
+.lp-slide-btn:hover{background:#7CB342}
+.lp-slider-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:30;background:rgba(0,0,0,.4);color:#fff;border:none;cursor:pointer;padding:8px 11px;font-size:20px;transition:background .2s;line-height:1;pointer-events:auto}
+.lp-slider-arrow:hover{background:rgba(0,0,0,.65)}
+.lp-slider-arrow.prev{left:8px}
+.lp-slider-arrow.next{right:8px}
+.lp-slider-dots{position:absolute;top:10px;right:10px;z-index:10;display:flex;gap:4px;align-items:center}
+.lp-dot{height:8px;background:rgba(255,255,255,.55);border:none;cursor:pointer;width:8px;transition:width .3s,background .3s;padding:0}
+.lp-dot.active{width:22px;background:#8BC34A}
+.lp-slider-progress{position:absolute;bottom:0;left:0;height:3px;background:#8BC34A;z-index:10;transition:width .4s}
+
+/* ===== COMPANY LISTINGS ===== */
+.lp-company-item{display:flex;align-items:stretch;gap:12px;padding:12px 14px;cursor:pointer;transition:background .2s}
+.lp-company-item:hover{background:#fafafa}
+.lp-company-logo, .lp-contact-logo {
+  width: 100px !important; height: 60px !important; align-self: center !important; flex-shrink: 0 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  background: #fff !important; border: 1px solid #eee !important; border-radius: 2px !important; overflow: hidden !important;
+}
+.lp-company-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}
+.lp-company-name-row{display:flex;align-items:center;gap:6px;margin-bottom:0}
+.lp-company-name{font-size:17px;font-weight:700;color:#222;transition:color .2s;line-height:1.2}
+.lp-company-item:hover .lp-company-name{color:#8BC34A}
+.lp-company-tag{font-size:10px;padding: 0 6px}
+.lp-company-phone{font-size:13px;color:#8BC34A;font-weight:600;display:flex;align-items:center;gap:4px;line-height:1.2}
+.lp-company-phone::before{content:"";display:inline-block;width:12px;height:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238BC34A'%3E%3Cpath d='M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:contain;flex-shrink:0}
+.lp-company-addr{font-size:13px;color:#333;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.lp-external{color:#ccc;font-size:13px;flex-shrink:0;transition:color .2s;line-height:1;display:flex;align-items:center;justify-content:center;width:24px;height:24px;align-self:center}
+.lp-company-item:hover .lp-external{color:#8BC34A}
+
+/* ===== NEWS LIST ===== */
+.lp-post-list .post-outer, .lp-news-item{display:flex;gap:14px;padding:12px 14px;cursor:pointer;transition:background .2s;align-items:stretch}
+.lp-post-list .post-outer:hover, .lp-news-item:hover{background:#fafafa}
+.lp-post-list .post-outer+.post-outer, .lp-divider .post-outer+.post-outer{border-top:1px solid #ccc}
+.lp-post-list .post-outer{position:relative}
+.lp-post-list .post-title a::after{content:'';position:absolute;inset:0;z-index:1}
+.lp-post-list .lp-label-wrap{position:relative;z-index:2}
+
+.lp-news-thumb,.post-thumbnail{width:240px;height:160px;flex-shrink:0;overflow:hidden;border-radius:2px}
+.lp-news-thumb img,.post-thumbnail img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.lp-news-item:hover .lp-news-thumb img, .lp-post-list .post-outer:hover .post-thumbnail img{transform:scale(1.06)}
+.lp-news-body,.post-body-container{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-start}
+
+.lp-news-meta,.post-meta{display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap}
+.lp-cat-badge{font-size:12px;padding:2px 7px;font-weight:700;border-radius:2px}
+.lp-news-date,.post-date{font-size:13px;color:#aaa;white-space:nowrap}
+
+.lp-news-title,.post-title{
+  font-size:18px;font-weight:700;color:#222;line-height:1.45;
+  overflow:hidden;transition:color .2s;margin-bottom:4px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding:0
+}
+.lp-news-title a,.post-title a{color:#222;font-size:18px;font-weight:700}
+.lp-news-item:hover .lp-news-title, .lp-post-list .post-outer:hover .post-title, .lp-post-list .post-outer:hover .post-title a{color:#5a9e1a}
+.lp-news-excerpt,.post-snippet,.post-excerpt-text{font-size:15px;color:#666;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;line-height:1.5;margin-top:6px}
+
+/* Label Pill CSS */
+.lp-label-wrap, .lp-label-wrap .labels, .lp-label-wrap .labels-links{ display:inline-flex; flex-wrap:wrap; gap:4px; align-items:center; vertical-align:middle; font-size:0; }
+.lp-label-wrap a{
+  display:inline-block; font-size:10px !important; padding:2px 8px; font-weight:700; border-radius:2px;
+  text-decoration:none; white-space:nowrap; letter-spacing:.3px; line-height:1.5; background:#e5e7eb; color:#374151; transition:opacity .2s, transform .15s;
+}
+.lp-label-wrap a:hover{opacity:.8;transform:translateY(-1px)}
+.lp-label-wrap a[href*="NEWS"]{background:#dbeafe;color:#1d4ed8}
+.lp-label-wrap a[href*="LIFESTYLE"]{background:#f3e8ff;color:#7e22ce}
+.lp-label-wrap a[href*="EVENT"]{background:#ffedd5;color:#c2410c}
+.lp-label-wrap a[href*="INTERVIEW"]{background:#fce7f3;color:#be185d}
+.lp-label-wrap a[href*="COOPERATION"]{background:#dcfce7;color:#166534}
+.lp-label-wrap a[href*="USEFUL"]{background:#fef9c3;color:#854d0e}
+.lp-label-wrap a[href*="EDUCATION"]{background:#e0e7ff;color:#3730a3}
+.lp-label-wrap a[href*="REAL"]{background:#ccfbf1;color:#0f766e}
+.lp-label-wrap a[href*="YELLOW"]{background:#fef3c7;color:#92400e}
+.lp-label-wrap a[href*="YOUTUBE"]{background:#fee2e2;color:#dc2626}
+.lp-label-wrap a[href*="BOARD"]{background:#f0f0f0;color:#555}
+.lp-label-wrap a[href*="SPECIAL"]{background:#ede9fe;color:#4c1d95}
+.lp-label-wrap a[href*="CONTRIBUTION"]{background:#ecfdf5;color:#065f46}
+.lp-label-wrap a[href*="MARKET"]{background:#fff7ed;color:#9a3412}
+.lp-label-wrap a[href*="EBOOK"]{background:#f0fdf4;color:#14532d}
+.lp-label-wrap a[href*="PHOTO"]{background:#f0f9ff;color:#0c4a6e}
+.lp-label-wrap a[href*="K-FOOD"]{background:#fee2e2;color:#b91c1c}
+.lp-label-wrap a[href*="LIFE"]{background:#d1fae5;color:#065f46}
+.lp-label-wrap a[href*="PLAZA"]{background:#d1fae5;color:#065f46}
+.lp-label-wrap a[href*="VIETNAM"]{background:#fef2f2;color:#991b1b}
+.lp-label-wrap a[href*="BUILDING"]{background:#fef3c7;color:#78350f}
+.lp-label-wrap a[href*="KOREAN"]{background:#eff6ff;color:#1e40af}
+.lp-label-wrap a[href*="TRANSPORTATION"]{background:#f5f3ff;color:#5b21b6}
+.lp-label-wrap a[href*="COLLABORATION"]{background:#ecfdf5;color:#064e3b}
+
+#lp-latest-list{list-style:none;margin:0;padding:0}
+#lp-latest-list li{padding:10px 14px;border-top:1px solid #ccc;transition:background .2s}
+#lp-latest-list li:first-child{border-top:none}
+#lp-latest-list li:hover{background:#fafafa}
+#lp-latest-list li a.lp-ln-title{ display:flex;align-items:flex-start;gap:7px; font-size:14px;font-weight:600;color:#333; text-decoration:none;line-height:1.4; transition:color .2s; }
+#lp-latest-list li a.lp-ln-title::before{content:"\25A0";color:#8BC34A;font-size:8px;flex-shrink:0;margin-top:4px}
+#lp-latest-list li:hover a.lp-ln-title{color:#5a9e1a}
+.lp-ln-meta{display:flex;align-items:center;gap:6px;margin-top:4px;padding-left:15px}
+.lp-ln-badge{font-size:9px;padding:1px 6px;font-weight:700;border-radius:2px}
+.lp-ln-date{font-size:12px;color:#aaa}
+
+/* Category Colors */
+.cat-NEWS{background:#dbeafe;color:#1d4ed8}
+.cat-LIFESTYLE{background:#f3e8ff;color:#7e22ce}
+.cat-EVENT{background:#ffedd5;color:#c2410c}
+.cat-INTERVIEW{background:#fce7f3;color:#be185d}
+.cat-COOPERATION{background:#dcfce7;color:#166534}
+.cat-USEFUL{background:#fef9c3;color:#854d0e}
+.cat-K-FOOD{background:#fee2e2;color:#b91c1c}
+.cat-EDUCATION{background:#e0e7ff;color:#3730a3}
+.cat-REAL-ESTATE{background:#ccfbf1;color:#0f766e}
+.cat-default{background:#f0f0f0;color:#555}
+
+/* ===== SIDEBAR ===== */
+@keyframes fadeSlideUp { 0% { opacity: 0; transform: translateY(25px); } 100% { opacity: 1; transform: translateY(0); } }
+#sidebar{float:none;width:auto;margin:0;font-size:16px;line-height:1.6;min-width:0;overflow:hidden}
+.lp-sidebar-block{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.07);overflow:hidden;margin-bottom:14px;animation:fadeSlideUp 0.6s ease-out both}
+.lp-sidebar-block:nth-child(1){animation-delay:0.1s}
+.lp-sidebar-block:nth-child(2){animation-delay:0.2s}
+.lp-sidebar-block:nth-child(3){animation-delay:0.3s}
+.lp-sidebar-block:nth-child(4){animation-delay:0.4s}
+.lp-sidebar-block:nth-child(5){animation-delay:0.5s}
+.lp-sidebar-head{display:flex;align-items:center;gap:8px;padding:9px 14px}
+.lp-sidebar-head .icon{font-size:13px}
+.lp-sidebar-head .stitle{font-size:15px;font-weight:700;color:#fff}
+.lp-head-green{background:#8BC34A}
+.lp-head-dark{background:#1f2937}
+.lp-head-gray{background:#374151}
+
+#lpHotNewsBlock{height:580px;display:flex;flex-direction:column}
+#lpHotNewsWrapper{flex:1;display:flex;flex-direction:column}
+.lp-hot-item{display:flex;gap:12px;padding:10px 14px;cursor:pointer;transition:background .2s;border-top:1px solid #ccc;align-items:center;flex:1;box-sizing:border-box}
+.lp-hot-item:first-of-type{border-top:none}
+.lp-hot-item:hover{background:#fafafa}
+.lp-hot-thumb{position:relative;width:135px;height:86px;flex-shrink:0;overflow:hidden;border-radius:2px}
+.lp-hot-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.lp-hot-item:hover .lp-hot-thumb img{transform:scale(1.06)}
+.lp-hot-num{position:absolute;top:0;left:0;width:20px;height:20px;background:#8BC34A;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border-bottom-right-radius:3px;z-index:2}
+.lp-hot-item > div:last-child{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}
+.lp-hot-title{font-size:15px;font-weight:700;color:#333;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;transition:color .2s;margin-top:0;margin-bottom:4px}
+.lp-hot-item:hover .lp-hot-title{color:#8BC34A}
+.lp-hot-date{font-size:14px;color:#aaa;display:flex;align-items:center;gap:4px;line-height:1}
+
+.lp-cats{padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px}
+.lp-cat-pill{padding:5px 13px;font-size:13px;font-weight:600;cursor:pointer;border:none;border-radius:2px;display:inline-block;transition:all .2s ease;transform:translateY(0)}
+.lp-cat-pill:hover{filter:brightness(0.85);transform:translateY(-2px);box-shadow:0 3px 8px rgba(0,0,0,.15)}
+
+/* Contact sidebar */
+.lp-contact-item{display:flex;gap:12px;padding:8px 10px;transition:background .2s;border-top:1px solid #ccc;align-items:stretch;min-width:0;overflow:hidden}
+.lp-contact-item:first-of-type{border-top:none}
+.lp-contact-item:hover{background:#fafafa}
+.lp-contact-logo-sidebar{width:100px;height:60px;flex-shrink:0;border:1px solid #eee;border-radius:2px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff}
+.lp-contact-logo-sidebar img{width:100%;height:100%;object-fit:contain;padding:4px}
+.lp-contact-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:2px;font-size:11px;font-weight:800}
+.lp-contact-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}
+.lp-contact-name{font-size:15px;font-weight:700;color:#333;transition:color .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.lp-contact-item:hover .lp-contact-name{color:#8BC34A}
+.lp-contact-phone{font-size:13px;color:#8BC34A;font-weight:600;line-height:1.2}
+.lp-contact-addr{font-size:12px;color:#333;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-contact-page{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;font-size:11px;color:#555;border:1px solid #ddd;cursor:pointer;background:#fff;text-decoration:none;border-radius:2px}
+.lp-contact-page:hover{background:#f5f5f5}
+.lp-contact-page.lp-pg-active{background:#1f2937;color:#fff;border-color:#1f2937;font-weight:bold}
+
+/* ===== SINGLE POST PAGE ===== */
+.lp-single-post{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.07);padding:20px 24px;margin-bottom:16px}
+.lp-single-post .post-title{font-size:xx-large;font-weight:700;color:#222;line-height:1.3;margin-bottom:8px;display:block;-webkit-line-clamp:unset}
+.lp-single-post .post-title a{font-size:xx-large;font-weight:700;color:#222}
+.lp-single-post .lp-news-meta{margin-bottom:14px}
+.lp-single-post .post-body{font-size:large;line-height:1.5;color:#333;margin-bottom:16px}
+.lp-single-post .post-body img { width: 100% !important; max-width: 100% !important; height: auto !important; display: block !important; border-radius: 2px; margin: 0 auto 12px !important; }
+.lp-single-post .post-body p{margin-bottom:12px}
+.lp-single-post .post-body h1, .lp-single-post .post-body h2, .lp-single-post .post-body h3, .lp-single-post .post-body h4{font-size:xx-large;font-weight:700;margin:18px 0 8px;color:#222}
+.lp-single-post .post-body blockquote{border-left:3px solid #8BC34A;margin:12px 0;padding:8px 14px;background:#f9f9f9;color:#555;font-style:italic}
+.lp-single-post .post-body ul { list-style-type: disc; padding-left: 24px; margin: 12px 0; }
+.lp-single-post .post-body ol { list-style-type: decimal; padding-left: 24px; margin: 12px 0; }
+.lp-single-post .post-body li { display: list-item; margin-bottom: 6px; }
+.lp-single-post .post-footer-info{font-size:13px;color:#aaa;padding-top:12px;border-top:1px solid #f0f0f0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* Comments */
+#comments{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.07);padding:20px 24px;margin-bottom:16px}
+#comments h4,#comments h3{font-size:16px;font-weight:700;color:#333;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0f0f0}
+.comment-data{font-size:13px;color:#aaa;margin-bottom:4px}
+.comment-poster{font-weight:700;color:#333}
+.comment-body{font-size:15px;color:#555;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #f0f0f0}
+
+/* ===== FOOTER ===== */
+#footer{clear:both;margin:0;padding:0}
+#footer div{background:#eeeeee;padding:0;border-top:none!important}
+#footer div div{background:none;padding:0}
+
+/* ===== MOBILE NAV TOGGLE ===== */
+#lp-nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;color:#fff;font-size:22px;line-height:1;flex-shrink:0}
+#lp-nav-mobile-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000}
+#lp-nav-mobile-overlay.open{display:block}
+#lp-mobile-menu{ display:none; position:fixed; top:0;left:0; width:100%; height:100vh; background:#fff; z-index:1001; overflow-y:auto; transform:translateX(-100%); transition:transform .3s ease; flex-direction:column; }
+#lp-mobile-menu.open{ display:flex; transform:translateX(0); }
+#lp-mobile-menu-head{ background:#8BC34A; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; }
+#lp-mobile-menu-head .mm-logo{font-size:18px;font-weight:800;color:#fff;text-decoration:none}
+#lp-mobile-menu-head .mm-logo span{color:#FFD200}
+#lp-mobile-menu-close{background:none;border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:0}
+#lp-mobile-menu ul{list-style:none;margin:0;padding:8px 0}
+#lp-mobile-menu ul li{ border-bottom:1px solid #f0f0f0; position:relative; display:flex; flex-wrap:wrap; align-items:center; }
+#lp-mobile-menu ul li > a{flex:1;}
+#lp-mobile-menu ul li > i.mm-arrow{padding:12px 16px;cursor:pointer;flex-shrink:0;}
+#lp-mobile-menu ul li ul.mm-sub{width:100%;flex-basis:100%;display:none;background:#fafafa;padding:0}
+#lp-mobile-menu ul li a{display:block;padding:12px 18px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.3px}
+#lp-mobile-menu ul li a:hover{background:#f5f5f5;color:#8BC34A}
+#lp-mobile-menu ul li.mm-open ul.mm-sub{display:block}
+#lp-mobile-menu ul li ul.mm-sub li{border-bottom:1px solid #eee}
+#lp-mobile-menu ul li ul.mm-sub li a{padding:10px 28px;font-size:12px;font-weight:600;text-transform:none;color:#555}
+.mm-arrow{ float:right; transition:transform .25s; color:#aaa; font-style:normal; margin-right:8px; line-height:1.8; }
+li.mm-open .mm-arrow{transform:rotate(180deg)}
+
+/* ===== RESPONSIVE TABLET / MOBILE ===== */
+@media(max-width:900px){
+  .lp-grid{grid-template-columns:1fr!important}
+  #sidebar{margin-top:0}
+  .lp-slider{height:380px}
+  #lpHotNewsBlock{height:auto}
+  .lp-hot-item{flex:none;padding:12px 14px}
+  .lp-hot-thumb{width:90px;height:60px}
+  .lp-hot-title{font-size:14px;font-weight:600}
+  #lp-nav ul#lp-menu{padding:0 4px}
+  #lp-menu > li > a{padding:10px 7px;font-size:11px}
+}
+@media(max-width:640px){
+  #header { position: -webkit-sticky !important; position: sticky !important; top: 0 !important; z-index: 1000 !important; background: #fff !important; padding: 6px 0 !important; transition: transform 0.3s ease, opacity 0.3s ease !important; transform: translateY(0); }
+  body.scroll-down #header { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+  body.scroll-up #header { transform: translateY(0); opacity: 1; }
+  #lp-sticky-group { position: -webkit-sticky !important; position: sticky !important; top: 50px !important; z-index: 999 !important; transition: transform 0.3s ease, opacity 0.3s ease, top 0.3s ease, box-shadow 0.3s ease !important; transform: translateY(0); opacity: 1; }
+  body.scroll-down #lp-sticky-group { top: 0 !important; transform: translateY(0); opacity: 1; }
+  body.scroll-up #lp-sticky-group { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+  #blog-title img{height:38px!important}
+  .lp-topbar-inner{display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;width:100%!important;gap:0!important}
+  .lp-logo-group{flex-shrink:0;justify-self:start!important;margin:0 0 0 45px!important;display:flex!important;align-items:center!important}
+  #blog-title{font-size:20px;padding-left:0;margin:0!important;display:flex!important;justify-content:center!important;align-items:center!important}
+  #description{display:none}
+  .lp-search-wrap{display:contents}
+  .lp-lang-flags{gap:6px;display:flex;justify-self:end!important}
+  .lp-search-wrap .lp-search-box{display:none !important}
+  .lp-flag-btn{width:48px!important;height:38px!important;border-radius:2px!important;border:1.5px solid rgba(0,0,0,.15)!important;box-shadow:0 1px 3px rgba(0,0,0,0.06)!important;overflow:hidden!important}
+  .lp-flag-btn img{width:100%;height:100%}
+
+  #lp-nav-toggle{display:flex!important;align-items:center;justify-content:center;flex-shrink:0;color:#8BC34A!important;font-size:24px!important;padding:0 12px 0 0;background:none!important;border:none!important;justify-self:start!important;width:38px!important;height:38px!important;line-height:1!important;margin:0!important}
+  #lp-home-btn{display:flex!important;align-items:center;justify-content:center;color:#fff!important;padding:8px 10px!important;flex-shrink:0!important;text-decoration:none!important}
+  #lp-nav .lp-wrap{display:flex;align-items:center;justify-content:flex-start;padding:0 12px;min-height:40px;overflow:hidden}
+  #lp-nav ul#lp-menu{ display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important; overflow-x:auto!important; white-space:nowrap!important; flex:1; min-width:0; margin:0; padding:0 0 0 10px; scrollbar-width:none; -ms-overflow-style:none; }
+  #lp-nav ul#lp-menu::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}
+  #lp-nav ul#lp-menu > li{display:inline-block!important;flex:0 0 auto!important;border:none!important;}
+  #lp-nav ul#lp-menu > li > a{padding:10px 8px!important;font-size:11px!important;white-space:nowrap!important;}
+  #lp-nav ul#lp-menu ul.lp-dropdown{display:none!important;}
+
+  #content{padding:12px 8px 30px}
+  .lp-slider{height:300px}
+  .lp-slide-title{font-size:12px;-webkit-line-clamp:2}
+  .lp-slide-sub{display:none}
+  .lp-slide-content{padding:12px}
+  .lp-slider-arrow{padding:5px 8px;font-size:16px}
+  .lp-company-logo, .lp-contact-logo { width: 90px !important; height: 60px !important; }
+  .lp-company-name{font-size:14px}
+  .lp-company-addr{display:none}
+
+  .lp-post-list .post-outer, .lp-news-item{flex-direction:column;align-items:stretch;gap:8px;padding:12px 12px}
+  .lp-news-thumb,.post-thumbnail{width:100%;height:230px;min-height:0;align-self:stretch;order:4}
+  .lp-news-thumb img,.post-thumbnail img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+  .lp-news-body,.post-body-container{display:flex;flex-direction:column;order:1}
+  .lp-news-title,.post-title{font-size:13px;font-weight:700;order:1;margin-bottom:4px}
+  .lp-news-meta,.post-meta{order:2;margin-bottom:4px}
+  .post-excerpt-text, .lp-news-excerpt, .post-snippet{order:3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;color:#000 !important;line-height:1.5;margin-top:2px}
+
+  #sidebar{margin-top:12px;overflow:visible;width:100%}
+  .lp-sidebar-block{overflow:hidden}
+  .lp-hot-thumb{width:80px;height:52px}
+  .lp-hot-title{font-size:13px}
+  .lp-single-post{padding:14px 12px}
+  .lp-single-post .post-title{font-size:16px}
+  .lp-single-post .post-body{font-size:13px}
+}
+@media(max-width:380px){
+  .lp-logo-group{margin:0 0 0 35px!important}
+  #blog-title{font-size:17px;margin:0!important}
+  #blog-title img{height:34px!important}
+  .lp-search-box input{font-size:11px}
+  .lp-flag-btn{width:34px!important;height:34px!important}
+  #lp-nav-toggle{width:34px!important;height:34px!important;font-size:22px!important}
+  .lp-slider{height:250px}
+  .lp-company-item{padding:10px 10px}
+  #lp-sticky-group { top: 46px !important; }
+  body.scroll-down #lp-sticky-group { top: 0 !important; }
+}
+
+/* ===== PAGINATION ===== */
+.blog-pager{display:flex;justify-content:center;align-items:center;gap:5px;padding:24px 0;margin-top:8px;flex-wrap:wrap}
+.blog-pager .bp-num, .blog-pager .bp-arrow{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:34px;height:34px;padding:0 10px; font-size:13px;font-weight:500;
+  border:0.5px solid #d0d0d0; border-radius:2px; background:#fff;color:#444;
+  text-decoration:none; transition:background .15s,border-color .15s,color .15s; cursor:pointer
+}
+.blog-pager .bp-num:hover, .blog-pager .bp-arrow:hover{background:#f4f4f2;border-color:#bbb}
+.blog-pager .bp-active{background:#8BC34A!important;border-color:#8BC34A!important;color:#fff!important;cursor:default;font-weight:600}
+.blog-pager .bp-arrow{font-size:17px;color:#888}
+.blog-pager .bp-arrow:hover{color:#333}
+.blog-pager .bp-arrow.disabled{opacity:.3;pointer-events:none;cursor:default}
+.blog-pager .bp-ellipsis{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;font-size:13px;color:#bbb;pointer-events:none;letter-spacing:1px}
+
+/* ===== YELLOWKOREA DIRECTORY PAGE ===== */
+#lp-yk-directory { display:none; padding-bottom: 48px; }
+#lp-yk-directory.active { display:block; }
+#ykSearchInput:focus + .yk-search-icon-wrapper svg { color: #2D9B4E !important; }
+body.yk-page .lp-slider, body.yk-page #lp-company-section, body.yk-page #lp-news-section, body.yk-page .lp-post-list, body.yk-page .blog-pager:not(#ykPager) { display:none !important; }
+.yk-header { margin-bottom: 15px; }
+.yk-header h1 { font-size:30px; font-weight:900; color:#1a1a1a; margin-bottom:6px; font-family:'Noto Sans','Noto Sans KR','Segoe UI',Arial,sans-serif; }
+.yk-header p { font-size:15px; color:#777; }
+.yk-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media(max-width:760px){ .yk-grid { grid-template-columns:1fr; } }
+.yk-card { background:#fff; border:1px solid #e0e0e0; border-radius:2px; padding:24px 28px; transition: border-color .2s, box-shadow .2s; cursor:pointer; display:grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto auto; gap:0; }
+.yk-card:hover { border-color:#2e7d32; box-shadow:0 4px 20px rgba(46,125,50,.13); }
+.yk-card-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; grid-column:1/-1; padding-bottom:15px }
+.yk-card-name { font-size:22px; font-weight:800; color:#1a1a1a; margin-bottom:5px; font-family:'Noto Sans','Noto Sans KR','Segoe UI',Arial,sans-serif; }
+.yk-card-badge { display:inline-block; background:#2e7d32; color:#fff; font-size:10px; font-weight:700; padding:2px 8px; border-radius:2px; letter-spacing:.5px; margin-left:8px; vertical-align:middle; }
+.yk-card-cat { font-size:15px; color:#2e7d32; font-weight:700; letter-spacing:.3px; text-transform:uppercase; }
+.yk-card-city { font-size:14px; color:#999; flex-shrink:0; text-align:right; padding-top:4px; }
+.yk-card-info { margin-bottom:16px; display:flex; flex-direction:column; gap:8px; grid-column:1/-1; }
+.yk-card-info-row { display:flex; align-items:center; gap:8px; font-size:15px; color:#555; }
+.yk-card-info-icon { width:16px; height:16px; flex-shrink:0; fill:none; stroke:#2e7d32; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.yk-card-actions { display:flex; gap:10px; grid-column:1/-1; }
+.yk-btn-primary { flex:1 1 0; background:#2D9B4E; color:#fff; border:none; border-radius:2px; font-size:14px; font-weight:600; padding:12px 0; cursor:pointer; transition:background .2s; display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; }
+.yk-btn-primary:hover { background:#2e7d32; }
+.yk-btn-secondary { flex:1 1 0; background:#fff; color:#1a1a1a; border:1px solid #e0e0e0; border-radius:2px; font-size:14px; font-weight:600; padding:12px 0; cursor:pointer; transition:background .2s; display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; }
+.yk-btn-secondary:hover { background:#e8f5e9; }
+
+.yk-cta { margin-top:40px; background:linear-gradient(135deg,#c8e6c9,#a5d6a7); border:1px solid #81c784; border-radius:2px; padding:36px 24px; text-align:center; box-shadow:0 2px 8px rgba(46,125,50,.1); }
+.yk-cta-icon { font-size:36px; margin-bottom:12px; }
+.yk-cta h3 { font-size:18px; font-weight:800; color:#1a1a1a; margin-bottom:8px; font-family:'Segoe UI',Arial,sans-serif; }
+.yk-cta p { font-size:13px; color:#333; margin-bottom:20px; }
+.yk-cta-btn { display:inline-flex; align-items:center; gap:8px; background:#2e7d32; color:#fff; border:none; border-radius:2px; padding:12px 28px; font-size:13px; font-weight:700; cursor:pointer; transition:background .2s; box-shadow:0 2px 6px rgba(46,125,50,.3); text-decoration:none; }
+.yk-cta-btn:hover { background:#1b5e20; }
+.yk-no-result { text-align:center; padding:40px 20px; color:#aaa; font-size:13px; }
+
+#ykPager { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; padding:16px 0 8px; }
+#ykPager .bp-arrow, #ykPager .bp-num { display:inline-flex; align-items:center; justify-content:center; min-width:36px; height:36px; padding:0 8px; border-radius:2px; font-size:14px; font-weight:600; cursor:pointer; border:1px solid #e0e0e0; background:#fff; color:#444; transition:all .18s; font-family:'Segoe UI',Arial,sans-serif; }
+#ykPager .bp-arrow:hover, #ykPager .bp-num:hover { background:#e8f5e9; border-color:#a5d6a7; color:#2e7d32; }
+#ykPager .bp-active { background:#2e7d32 !important; color:#fff !important; border-color:#2e7d32 !important; box-shadow:0 2px 6px rgba(46,125,50,.3); }
+#ykPager .bp-arrow.disabled { opacity:.35; cursor:default; pointer-events:none; }
+#ykPager .bp-ellipsis { display:inline-flex; align-items:center; padding:0 4px; color:#aaa; font-size:14px; letter-spacing:2px; }
+
+.yk-stars { display:inline-flex; align-items:center; gap:2px; }
+.yk-star { font-size:16px; line-height:1; }
+.yk-star.full { color:#FFB400; }
+.yk-star.empty { color:#ddd; }
+.yk-rating-score { font-size:13px; font-weight:700; color:#555; margin-left:4px; }
+.yk-card-meta { display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0; }
+.yk-filter-select { height: 44px; box-sizing: border-box; padding: 0 24px 0 10px; border: 1px solid #e0e0e0; border-radius: 2px; font-size: 13px; background: #fff; cursor: pointer; font-family: inherit; outline: none; transition: border-color 0.2s, box-shadow 0.2s; -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23007aff%22 stroke-width=%223.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%2218 15 12 21 6 15%22%3E%3C/polyline%3E%3Cpolyline points=%226 9 12 3 18 9%22%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; background-size: 12px 12px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.yk-filter-select:focus { border-color: #2D9B4E; box-shadow: 0 0 4px rgba(45,155,78,0.15); }
+.yk-toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+.yk-search-wrapper { position: relative; width: 100%; }
+.yk-right-controls { display: flex; flex-direction: column; gap: 5px; width: 100%; box-sizing: border-box; }
+.yk-selects-wrapper { display: flex; flex-direction: row; gap: 5px; width: 100%; box-sizing: border-box; }
+.yk-selects-wrapper .yk-filter-select { flex: 1; min-width: 0; width: 0; }
+.yk-counter-wrapper { align-self: flex-start; display: flex; align-items: center; white-space: nowrap; }
+@media (max-width: 480px) { .yk-selects-wrapper .yk-filter-select { padding: 0 16px 0 6px !important; font-size: 10px !important; background-position: right 4px center !important; background-size: 10px 10px !important; } .yk-counter-wrapper span { font-size: 11px !important; } }
+@media (min-width: 761px) { .yk-toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; } .yk-search-wrapper { width: 100%; } .yk-right-controls { flex-direction: row; gap: 12px; } .yk-selects-wrapper { flex: 1; gap: 10px; } .yk-counter-wrapper { align-self: center; margin-left: auto; } }
+
+/* ===== GOOGLE TRANSLATE TOOLBAR HIDE ===== */
+.goog-te-banner-frame,.goog-te-balloon-frame,#goog-gt-tt,.skiptranslate{display:none!important}
+body{top:0!important}
+.goog-te-gadget{font-size:0!important}
+
+/* ===== SCROLL TO TOP ===== */
+#lp-scroll-top { position: fixed; right: 24px; bottom: 24px; width: 42px; height: 42px; background: #ffffff; border: 1.5px solid #333333; border-radius: 2px; color: #555555; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 999; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease, border-color 0.2s ease, color 0.2s ease; transform: translateY(10px); box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 0; outline: none; }
+#lp-scroll-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+#lp-scroll-top:hover { border-color: #8BC34A; color: #8BC34A; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(139,195,74,0.25); }
+#lp-scroll-top svg { display: block; width: 18px; height: 18px; stroke-width: 3; }
+@media(max-width: 640px) { #lp-scroll-top { display: none !important; } }
+
+/* Single Item View specifics */
+body.item-view #lpLatestNewsBlock, body.item-view #lpContactBlock { display: none !important; }
+]]></b:skin>
+  </head>
+
+  <body>
+    <div id='lp-reading-progress-bar'/>
+    <b:class cond='data:view.isPreview' name='preview'/>
+    <b:class cond='data:view.isSingleItem' name='item-view'/>
+
+    <!-- ===== HEADER / TOPBAR ===== -->
+    <div id='header'>
+      <div class='lp-wrap'>
+        <div class='lp-topbar-inner'>
+          <button id='lp-nav-toggle' onclick='lpMenuOpen()' title='Menu'>&#9776;</button>
+          <div class='lp-logo-group'>
+            <h1 id='blog-title'>
+              <a expr:href='data:blog.homepageUrl'>
+                <img alt='Lifeplaza' src='https://blogger.googleusercontent.com/img/a/AVvXsEimZpVMLBOwAuZRLhO94AqNQcX1fswtzjZiJRr_IgLlvHpaLTlrJTcmys2Oag1gIWt10o7z611v3m1QJ3qfwl8g_zSWtj9IeYKTxQJZV3ih4Hp1iP-Y96ZH3yy6XpbcYyWo_D0zb1GNyt6HgXJXy5ZiEmLX4JaZuhPtprdob3MKZWPnd8xM6nNNyiI5rjk=s320' style='height:45px;width:auto;display:block'/>
+              </a>
+            </h1>
+            <div class='lp-header-date' id='lpHeaderDate'/>
+          </div>
+          <p id='description'><data:blog.metaDescription/></p>
+          <div class='lp-search-wrap'>
+            <div class='lp-search-box'>
+              <input id='lpSearchInput' placeholder='콘텐츠를 입력해주세요...' type='text'/>
+              <button class='lp-search-btn'>🔍</button>
+            </div>
+            <div class='lp-lang-flags'>
+              <button class='lp-flag-btn' id='lpFlagVN' onclick='lpSwitchLang(&apos;vi&apos;)' title='Tiếng Việt'>
+                <img alt='Vietnam' src='https://flagcdn.com/w40/vn.png'/>
+              </button>
+              <button class='lp-flag-btn' id='lpFlagKR' onclick='lpSwitchLang(&apos;ko&apos;)' title='한국어'>
+                <img alt='Korea' src='https://flagcdn.com/w40/kr.png'/>
+              </button>
+            </div>
+            <!-- Google Translate hidden container -->
+            <div id='google_translate_element' style='display:none'/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MOBILE OVERLAY & MENU ===== -->
+    <div id='lp-nav-mobile-overlay' onclick='lpMenuClose()'/>
+    <nav id='lp-mobile-menu'>
+      <div id='lp-mobile-menu-head'>
+        <a class='mm-logo' expr:href='data:blog.homepageUrl'>Life<span>plaza</span></a>
+        <button id='lp-mobile-menu-close' onclick='lpMenuClose()'>&#10005;</button>
+      </div>
+      <div class='lp-mobile-menu-search' style='padding: 12px 16px; background: #fafafa; border-bottom: 1px solid #eee;'>
+        <div style='position:relative; width: 100%;'>
+          <input id='lpSearchInputMobile' placeholder='콘텐츠를 입력해주세요...' style='width: 100%; height: 42px; box-sizing: border-box; padding: 0 38px 0 14px; border: 1px solid #e0e0e0; border-radius: 2px; font-size: 13px; outline: none; font-family: inherit;' type='text'/>
+          <button class='lp-search-btn-mobile' style='position: absolute; right: 4px; top: 50%; transform: translateY(-50%); border: none; background: none; cursor: pointer; padding: 8px; font-size: 14px;'>🔍</button>
+        </div>
+      </div>
+      <ul>
+        <li><a expr:href='data:blog.homepageUrl + &quot;search/label/NEWS&quot;'>NEWS</a><i class='mm-arrow' onclick='lpSubToggle(this)'/>
+          <ul class='mm-sub'>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/BUILDING&quot;'>BUILDING</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/COLLABORATION&quot;'>COLLABORATION</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/KOREAN&quot;'>KOREAN</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/TRANSPORTATION&quot;'>TRANSPORTATION</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/VIETNAM&quot;'>VIETNAM</a></li>
+          </ul>
+        </li>
+        <li><a expr:href='data:blog.homepageUrl + &quot;search/label/INTERVIEW&quot;'>INTERVIEW</a><i class='mm-arrow' onclick='lpSubToggle(this)'/>
+          <ul class='mm-sub'>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/INTERVIEW&quot;'>Interview</a></li>
+          </ul>
+        </li>
+        <li><a expr:href='data:blog.homepageUrl + &quot;search/label/LIFESTYLE&quot;'>LIFESTYLE</a><i class='mm-arrow' onclick='lpSubToggle(this)'/>
+          <ul class='mm-sub'>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/LIFESTYLE&quot;'>Vietnamese of the day</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/LIFESTYLE&quot;'>Restaurant Tour</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/LIFESTYLE&quot;'>Vietnam travel</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/LIFESTYLE&quot;'>Fashion &amp; Beauty</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/LIFESTYLE&quot;'>Vietnam Story</a></li>
+          </ul>
+        </li>
+        <li><a expr:href='data:blog.homepageUrl + &quot;search/label/SPECIAL&quot;'>SPECIAL</a><i class='mm-arrow' onclick='lpSubToggle(this)'/>
+          <ul class='mm-sub'>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/SPECIAL&quot;'>Special</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/SPECIAL&quot;'>Issue</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/SPECIAL&quot;'>Education &amp; Literature</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/SPECIAL&quot;'>Focus</a></li>
+          </ul>
+        </li>
+        <li><a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;'>CONTRIBUTION</a><i class='mm-arrow' onclick='lpSubToggle(this)'/>
+          <ul class='mm-sub'>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;'>Intern Reporter</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;'>Economic Column</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;'>Editor-in-Chief</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;'>ASEAN</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;'>YOGA</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;'>Culture</a></li>
+          </ul>
+        </li>
+        <li><a expr:href='data:blog.homepageUrl + &quot;search/label/BOARD&quot;'>BOARD</a></li>
+        <li><a expr:href='data:blog.homepageUrl + &quot;search/label/MARKET&quot;'>MARKET</a><i class='mm-arrow' onclick='lpSubToggle(this)'/>
+          <ul class='mm-sub'>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/MARKET&quot;'>Jobs Opening</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/MARKET&quot;'>MarketPlace</a></li>
+          </ul>
+        </li>
+        <li><a href='https://lifeplaza.com.vn/ebook'>E-BOOK</a></li>
+        <li><a expr:href='data:blog.homepageUrl + &quot;search/label/PHOTO&quot;'>PHOTO</a></li>
+        <li><a expr:href='data:blog.homepageUrl + &quot;search/label/YOUTUBE&quot;'>YOUTUBE</a></li>
+        <li><a expr:href='data:blog.homepageUrl + &quot;search/label/YELLOWKOREA&quot;'>YELLOWPAGE</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===== STICKY NAVBAR ===== -->
+    <div id='lp-sticky-group'>
+      <div id='lp-nav'>
+        <div class='lp-wrap'>
+          <a expr:href='data:blog.homepageUrl' id='lp-home-btn' title='Home'>
+            <svg fill='currentColor' viewBox='0 0 24 24'>
+              <path d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/>
+            </svg>
+          </a>
+          <ul id='lp-menu'>
+            <li class='has-sub' id='mn-news'>
+              <a expr:href='data:blog.homepageUrl + &quot;search/label/NEWS&quot;' translate='no'>NEWS</a>
+              <ul class='lp-dropdown'>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/BUILDING&quot;'>BUILDING</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/COLLABORATION&quot;'>COLLABORATION</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/KOREAN&quot;'>KOREAN</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/TRANSPORTATION&quot;'>TRANSPORTATION</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/VIETNAM&quot;'>VIETNAM</a></li>
+              </ul>
+            </li>
+            <li class='has-sub' id='mn-interview'>
+              <a expr:href='data:blog.homepageUrl + &quot;search/label/INTERVIEW&quot;' translate='no'>INTERVIEW</a>
+              <ul class='lp-dropdown'>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/INTERVIEW&quot;'>Interview</a></li>
+              </ul>
+            </li>
+            <li class='has-sub' id='mn-lifestyle'>
+              <a expr:href='data:blog.homepageUrl + &quot;search/label/LIFESTYLE&quot;' translate='no'>LIFESTYLE</a>
+              <ul class='lp-dropdown'>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/LIFESTYLE&quot;'>Vietnamese of the day</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/LIFESTYLE&quot;'>Restaurant Tour</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/LIFESTYLE&quot;'>Vietnam travel</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/LIFESTYLE&quot;'>Fashion &amp; Beauty</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/LIFESTYLE&quot;'>Vietnam Story</a></li>
+              </ul>
+            </li>
+            <li class='has-sub' id='mn-special'>
+              <a expr:href='data:blog.homepageUrl + &quot;search/label/SPECIAL&quot;' translate='no'>SPECIAL</a>
+              <ul class='lp-dropdown'>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/SPECIAL&quot;'>Special</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/SPECIAL&quot;'>Issue</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/SPECIAL&quot;'>Education &amp; Literature</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/SPECIAL&quot;'>Focus</a></li>
+              </ul>
+            </li>
+            <li class='has-sub' id='mn-contribution'>
+              <a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;' translate='no'>CONTRIBUTION</a>
+              <ul class='lp-dropdown'>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;'>Intern Reporter</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;'>Economic Column</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;'>Editor-in-Chief</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;'>ASEAN</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;'>YOGA</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;'>Culture</a></li>
+              </ul>
+            </li>
+            <li id='mn-board'><a expr:href='data:blog.homepageUrl + &quot;search/label/BOARD&quot;' translate='no'>BOARD</a></li>
+            <li class='has-sub' id='mn-market'>
+              <a expr:href='data:blog.homepageUrl + &quot;search/label/MARKET&quot;' translate='no'>MARKET</a>
+              <ul class='lp-dropdown'>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/MARKET&quot;'>Jobs Opening</a></li>
+                <li><a expr:href='data:blog.homepageUrl + &quot;search/label/MARKET&quot;'>MarketPlace</a></li>
+              </ul>
+            </li>
+            <li id='mn-ebook'><a href='https://lifeplaza.com.vn/ebook' translate='no'>E-BOOK</a></li>
+            <li id='mn-photo'><a expr:href='data:blog.homepageUrl + &quot;search/label/PHOTO&quot;' translate='no'>PHOTO</a></li>
+            <li id='mn-youtube'><a expr:href='data:blog.homepageUrl + &quot;search/label/YOUTUBE&quot;' translate='no'>YOUTUBE</a></li>
+            <li id='mn-yellow'><a expr:href='data:blog.homepageUrl + &quot;search/label/YELLOWKOREA&quot;' translate='no'>YELLOWPAGE</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div id='content'>
+      <div class='lp-grid'>
+
+        <!-- LEFT COLUMN -->
+        <div id='main'>
+          <b:if cond='data:view.isMultipleItems or data:view.isArchive or data:view.isLabelSearch'>
+
+            <!-- YELLOWKOREA BUSINESS DIRECTORY -->
+            <div id='lp-yk-directory'>
+              <div class='yk-header'>
+                <h1>베트남 한인 업체 디렉토리</h1>
+                <p>베트남에서 필요한 모든 한국 업체 정보를 한곳에서 확인하세요</p>
+              </div>
+
+              <div class='yk-toolbar'>
+                <div class='yk-search-wrapper'>
+                  <input id='ykSearchInput' oninput='ykSearch()' placeholder='업체명 검색...' style='width:100%;height:44px;box-sizing:border-box;padding:0 36px 0 14px;border:1px solid #e0e0e0;border-radius:2px;font-size:13px;outline:none;' type='text'/>
+                  <span class='yk-search-icon-wrapper' style='position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;pointer-events:none;'>
+                    <svg fill='none' stroke='currentColor' stroke-width='2.5' style='width:16px;height:16px;color:#888;' viewBox='0 0 24 24'>
+                      <path d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z' stroke-linecap='round' stroke-linejoin='round'/>
+                    </svg>
+                  </span>
+                </div>
+                <div class='yk-right-controls'>
+                  <div class='yk-selects-wrapper'>
+                    <select class='yk-filter-select' id='ykCategorySelect' onchange='ykCategorySelectFilter(this)'>
+                      <option value='전체'>모든 업종</option>
+                    </select>
+                    <select class='yk-filter-select' id='ykCitySelect' onchange='ykCityFilter(this)'>
+                      <option value=''>모든 지역</option>
+                    </select>
+                    <select class='yk-filter-select' id='ykSortRating' onchange='ykRatingSort(this)'>
+                      <option value=''>평점 및 정렬</option>
+                      <option value='high'>별점 높은 순 (&#9733;5 &#8594; &#9733;1)</option>
+                      <option value='low'>별점 낮은 순 (&#9733;1 &#8594; &#9733;5)</option>
+                      <option value='5'>&#9733;&#9733;&#9733;&#9733;&#9733; (5성)</option>
+                      <option value='4'>&#9733;&#9733;&#9733;&#9733;&#9734; (4성)</option>
+                      <option value='3'>&#9733;&#9733;&#9733;&#9734;&#9734; (3성)</option>
+                      <option value='2'>&#9733;&#9733;&#9734;&#9734;&#9734; (2성)</option>
+                      <option value='1'>&#9733;&#9734;&#9734;&#9734;&#9734; (1성)</option>
+                    </select>
+                  </div>
+                  <div class='yk-counter-wrapper'>
+                    <span id='ykCounter' style='font-size:13px;color:#000000;white-space:nowrap;font-weight:600'/>
+                  </div>
+                </div>
+              </div>
+
+              <div class='yk-grid' id='ykGrid'/>
+              <div id='ykPager' style='margin-top:28px'/>
+
+              <div class='yk-cta'>
+                <div class='yk-cta-icon'>🏢</div>
+                <h3>업체 등록을 원하시나요?</h3>
+                <p>베트남 한인 커뮤니티에 귀사를 소개하고 더 많은 고객을 만나보세요</p>
+                <a class='yk-cta-btn' href='mailto:info@lifeplaza.net'>&#9993;&#65039; 업체 등록 문의하기</a>
+              </div>
+            </div>
+
+            <!-- NEWS SLIDER -->
+            <div class='lp-slider' id='lpSlider'>
+              <div id='lpSliderWrapper'/>
+              <button class='lp-slider-arrow prev' onclick='sliderMove(-1)'>&#8249;</button>
+              <button class='lp-slider-arrow next' onclick='sliderMove(1)'>&#8250;</button>
+              <div class='lp-slider-dots' id='lpDots'/>
+              <div class='lp-slider-progress' id='lpProgress'/>
+            </div>
+
+            <!-- COMPANY LISTINGS -->
+            <div id='lp-company-section'>
+              <div class='lp-section-title'>
+                <div class='bar'/>
+                <h2>기업 정보</h2>
+                <div class='line'/>
+              </div>
+              <div class='lp-card lp-divider' style='margin-bottom:18px'>
+                <a class='lp-company-item' expr:href='data:blog.homepageUrl + &quot;search?q=ADD+GROUP&quot;' onclick='jumpToCompany(&apos;ADD GROUP&apos;, event)'>
+                  <div class='lp-contact-logo' style='width:52px;height:52px;flex-shrink:0;overflow:hidden;background:#fff;border:1px solid #eee;display:flex;align-items:center;justify-content:center'>
+                    <img alt='ADD GROUP' loading='lazy' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiPmHfuHQ7HSVaWhSfXwYeAprAvTKpcpiTvKBvR2rP-EXiBQ_ICDi0PoftkEKRwnUUS2guaOB1rrDmINUbCRQHB8Itu30KcE95PwHbmbev6cNGhCcJIbk1_zN7Js6ROFWZpfIPqPHSfyQtmcrhb8MJg0MqBcVhrj-uspEKMFvb2cM7exDJUwb0hP_B8BXnD/s1600/image.png' style='width:100%;height:100%;object-fit:contain;padding:4px'/>
+                  </div>
+                  <div class='lp-company-info'>
+                    <div class='lp-company-name-row' translate='no'>
+                      <span class='lp-company-name'>ADD GROUP</span>
+                      <span class='lp-company-tag cat-default'>CONSTRUCTION</span>
+                    </div>
+                    <div class='lp-company-phone'>+84 90 613 3456</div>
+                    <div class='lp-company-addr'>Tầng 3, Tòa nhà Dolphin Plaza, 56 Trần Bình, Hà Nội</div>
+                  </div>
+                  <span class='lp-external'>&#8599;</span>
+                </a>
+                <a class='lp-company-item' expr:href='data:blog.homepageUrl + &quot;search?q=KPOP+ART+SCHOOL&quot;' onclick='jumpToCompany(&apos;KPOP ART SCHOOL&apos;, event)'>
+                  <div class='lp-contact-logo' style='width:52px;height:52px;flex-shrink:0;overflow:hidden;background:#fff;border:1px solid #eee;display:flex;align-items:center;justify-content:center'>
+                    <img alt='KPOP ART SCHOOL' loading='lazy' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdo2WxayISgCeCNtU9zUlfNQRyQJl1VLBeac-nD0DU3j2q6a9UehipKXKF4cNglC8IUJELL6gJ7jgeRCB4kuqkuoGdSJwBb_H8q8jrrNc8OfX-L_Z42qEAbNWr1Ifqlv5-H22Dx_3YTEpRuudidrJkxpha5G7Il_Isy0E-QLQ7rESeQIYTqO4JcPA7LjYb/s320/image%20(1).png' style='width:100%;height:100%;object-fit:contain;padding:4px'/>
+                  </div>
+                  <div class='lp-company-info'>
+                    <div class='lp-company-name-row' translate='no'>
+                      <span class='lp-company-name'>KPOP ART SCHOOL</span>
+                      <span class='lp-company-tag cat-EDUCATION'>EDUCATION</span>
+                    </div>
+                    <div class='lp-company-phone'>+82 10 5107 5991</div>
+                    <div class='lp-company-addr'>4F, Lasara Tower, 138 Wausan-ro, Mapo-gu, Seoul</div>
+                  </div>
+                  <span class='lp-external'>&#8599;</span>
+                </a>
+                <a class='lp-company-item' expr:href='data:blog.homepageUrl + &quot;search?q=IDP+VIETNAM&quot;' onclick='jumpToCompany(&apos;IDP VIETNAM&apos;, event)'>
+                  <div class='lp-contact-logo' style='width:52px;height:52px;flex-shrink:0;overflow:hidden;background:#fff;border:1px solid #eee;display:flex;align-items:center;justify-content:center'>
+                    <img alt='IDP VIETNAM' loading='lazy' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBanB3U2Txlmq7GhZug1Kr6VuBZsibCrmXB-lSvLo7oZkZmUDDxmNF5vQ1elv98wV4rFG41WeWL8P5Pbsq3XqbSVtaIMVq0KwItZb0i6g-ixM1bQJColerD2-fluMgsYbj0fZ2xc6cZ4SU0O0dkb5WUYtoYLt2HwxowStND3Ycd76dDxugwGBZIAaSIBkf/s320/image%20(2).png' style='width:100%;height:100%;object-fit:contain;padding:4px'/>
+                  </div>
+                  <div class='lp-company-info'>
+                    <div class='lp-company-name-row' translate='no'>
+                      <span class='lp-company-name'>IDP VIETNAM</span>
+                      <span class='lp-company-tag cat-EDUCATION'>EDUCATION</span>
+                    </div>
+                    <div class='lp-company-phone'>+84 1900 6955</div>
+                    <div class='lp-company-addr'>161-163A Hải Bà Trưng, TP.HCM</div>
+                  </div>
+                  <span class='lp-external'>&#8599;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- NEWS & EVENTS -->
+            <div id='lp-news-section'>
+              <div class='lp-section-title'>
+                <div class='bar'/><h2>NEWS &amp; EVENTS</h2><div class='line'/>
+              </div>
+              <div class='lp-card lp-post-list' style='margin-bottom:12px'>
+                <!-- BLOGGER SERVER-SIDE POSTS FALLBACK -->
+                <b:section id='main_news_feed' name='Main Posts Feed' showaddelement='false'>
+                  <b:widget id='Blog2' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+                    <b:widget-settings>
+                      <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+                      <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+                      <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+                      <b:widget-setting name='showAuthor'>true</b:widget-setting>
+                      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+                      <b:widget-setting name='reactionsLabel'/>
+                      <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+                      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+                      <b:widget-setting name='showLabels'>true</b:widget-setting>
+                      <b:widget-setting name='showLocation'>true</b:widget-setting>
+                      <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+                      <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+                      <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+                      <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+                      <b:widget-setting name='showReactions'>false</b:widget-setting>
+                    </b:widget-settings>
+                    <b:includable id='main'>
+                      <b:loop values='data:posts' var='post'>
+                        <div class='post-outer' expr:data-post-url='data:post.url'>
+                          <div class='post-thumbnail'>
+                            <a expr:href='data:post.url'>
+                              <b:if cond='data:post.featuredImage'>
+                                <img alt='' class='lp-auto-thumb' expr:src='data:post.featuredImage'/>
+                              <b:else/>
+                                <img alt='' class='lp-auto-thumb' src='https://placehold.co/140x95/f0f0f0/aaa?text=News'/>
+                              </b:if>
+                            </a>
+                          </div>
+                          <div class='post-body-container'>
+                            <div class='post-title'>
+                              <a expr:href='data:post.url'><data:post.title/></a>
+                            </div>
+                            <div class='post-meta'>
+                              <span class='lp-label-wrap lp-post-labels'>
+                                <b:loop values='data:post.labels' var='label'>
+                                  <a expr:href='data:label.url'><data:label.name/></a>
+                                </b:loop>
+                              </span>
+                              <span class='post-date'><data:post.date/></span>
+                            </div>
+                            <div class='post-excerpt-text'><data:post.snippet/></div>
+                            <div class='lp-body-src' style='display:none'><data:post.body/></div>
+                          </div>
+                        </div>
+                      </b:loop>
+                    </b:includable>
+                    <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+                    <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+                    <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+                    <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+                    <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+                    <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+                    <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+                    <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+                    <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+                    <b:includable id='comments' var='post'>
+  <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+
+      <b:include name='commentsTitle'/>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <div class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+              <data:messages.oldest/>
+            </a>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+              <data:messages.older/>
+            </a>
+          </b:if>
+
+          <span class='comment-range-text'>
+            <data:post.commentRangeText/>
+          </span>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+              <data:messages.newer/>
+            </a>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+              <data:messages.newest/>
+            </a>
+          </b:if>
+        </div>
+      </b:if>
+
+      <div class='footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='commentForm'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <b:include data='post' name='addComments'/>
+          </b:if>
+        </b:if>
+      </div>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+                    <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+                    <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+                    <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+                    <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+                    <b:includable id='iframeComments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+                    <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <!-- Ad -->
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+                    <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+                    <b:includable id='post' var='post'>
+  <div class='post'>
+    <b:include data='post' name='postMeta'/>
+    <b:include data='post' name='postTitle'/>
+    <b:include name='headerByline'/>
+    <b:if cond='data:view.isSingleItem'>
+      <b:include data='post' name='postBody'/>
+    <b:else/>
+      <b:include data='post' name='postBodySnippet'/>
+      <b:include data='post' name='postJumpLink'/>
+    </b:if>
+    <b:include data='post' name='postFooter'/>
+  </div>
+</b:includable>
+                    <b:includable id='postBody' var='post'>
+  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+                    <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+                    <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <!-- Post title and body -->
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <!-- Comments -->
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <!-- Show ad inside post container, after comments, if single item. -->
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <!-- Show ad outside post container (between posts) for feed pages. -->
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+                    <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+                    <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+                    <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+                    <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+                    <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+                    <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+                    <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+                    <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+                    <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+                    <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+                    <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+                    <b:includable id='tooltipCss'>
+  <!-- LINT.IfChange -->
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+  <!-- LINT.ThenChange(//depot/google3/java/com/google/blogger/b2/layouts/widgets/v2-style.css) -->
+</b:includable>
+                  </b:widget>
+                </b:section>
+              </div>
+              <div class='blog-pager' id='blog-pager'/>
+            </div>
+
+          <b:else/>
+            <!-- SINGLE POST PAGE -->
+            <b:section id='page_body' name='Page Body' showaddelement='false'>
+              <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+                <b:widget-settings>
+                  <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+                  <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+                  <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+                  <b:widget-setting name='showAuthor'>false</b:widget-setting>
+                  <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+                  <b:widget-setting name='timestampLabel'/>
+                  <b:widget-setting name='reactionsLabel'/>
+                  <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+                  <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+                  <b:widget-setting name='showLabels'>true</b:widget-setting>
+                  <b:widget-setting name='showLocation'>false</b:widget-setting>
+                  <b:widget-setting name='postLabelsLabel'>Label test</b:widget-setting>
+                  <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+                  <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+                  <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+                  <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+                  <b:widget-setting name='showReactions'>false</b:widget-setting>
+                </b:widget-settings>
+                <b:includable id='main'>
+                  <b:loop values='data:posts' var='post'>
+                    <article class='lp-single-post'>
+                      <div class='post-meta'>
+                        <span class='lp-label-wrap'>
+                          <b:loop values='data:post.labels' var='label'>
+                            <a expr:href='data:label.url'><data:label.name/></a>
+                          </b:loop>
+                        </span>
+                        <span class='post-date'><data:post.date/></span>
+                      </div>
+                      <h1 class='post-title'><data:post.title/></h1>
+                      <div class='post-body'><data:post.body/></div>
+                      <div class='post-footer-info'>
+                        <span>&#9997;&#65039; <data:post.author.name/></span>
+                      </div>
+                    </article>
+                    <b:include data='post' name='comments'/>
+                  </b:loop>
+                </b:includable>
+                <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+                <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+                <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+                <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+                <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+                <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+                <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+                <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+                <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+                <b:includable id='comments' var='post'>
+  <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+
+      <b:include name='commentsTitle'/>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <div class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+              <data:messages.oldest/>
+            </a>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+              <data:messages.older/>
+            </a>
+          </b:if>
+
+          <span class='comment-range-text'>
+            <data:post.commentRangeText/>
+          </span>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+              <data:messages.newer/>
+            </a>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+              <data:messages.newest/>
+            </a>
+          </b:if>
+        </div>
+      </b:if>
+
+      <div class='footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='commentForm'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <b:include data='post' name='addComments'/>
+          </b:if>
+        </b:if>
+      </div>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+                <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+                <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+                <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+                <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+                <b:includable id='iframeComments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+                <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <!-- Ad -->
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+                <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+                <b:includable id='post' var='post'>
+  <div class='post'>
+    <b:include data='post' name='postMeta'/>
+    <b:include data='post' name='postTitle'/>
+    <b:include name='headerByline'/>
+    <b:if cond='data:view.isSingleItem'>
+      <b:include data='post' name='postBody'/>
+    <b:else/>
+      <b:include data='post' name='postBodySnippet'/>
+      <b:include data='post' name='postJumpLink'/>
+    </b:if>
+    <b:include data='post' name='postFooter'/>
+  </div>
+</b:includable>
+                <b:includable id='postBody' var='post'>
+  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+                <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+                <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <!-- Post title and body -->
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <!-- Comments -->
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <!-- Show ad inside post container, after comments, if single item. -->
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <!-- Show ad outside post container (between posts) for feed pages. -->
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+                <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+                <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+                <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+                <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+                <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+                <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+                <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+                <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+                <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+                <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+                <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+                <b:includable id='tooltipCss'>
+  <!-- LINT.IfChange -->
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+  <!-- LINT.ThenChange(//depot/google3/java/com/google/blogger/b2/layouts/widgets/v2-style.css) -->
+</b:includable>
+              </b:widget>
+            </b:section>
+          </b:if>
+        </div>
+
+        <!-- RIGHT COLUMN: SIDEBAR -->
+        <b:section class='sidebar' id='sidebar' showaddelement='true'>
+          <b:widget id='HTML101' locked='false' title='HOT NEWS' type='HTML' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='content'/>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <div class='lp-sidebar-block' id='lpHotNewsBlock'>
+                <div class='lp-sidebar-head lp-head-green'>
+                  <span class='material-icons-outlined notranslate' style='font-size:18px;color:white' translate='no'>trending_up</span>
+                  <span class='stitle'>HOT NEWS</span>
+                </div>
+                <div id='lpHotNewsWrapper'/>
+              </div>
+            </b:includable>
+          </b:widget>
+          <b:widget id='HTML102' locked='false' title='LATEST NEWS' type='HTML' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='content'/>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <div class='lp-sidebar-block' id='lpLatestNewsBlock'>
+                <div class='lp-sidebar-head lp-head-dark'>
+                  <span class='icon'>📖</span><span class='stitle'>LATEST NEWS</span>
+                </div>
+                <ul id='lp-latest-list'/>
+              </div>
+            </b:includable>
+          </b:widget>
+          <b:widget id='HTML103' locked='false' title='CATEGORY' type='HTML' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='content'/>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <div class='lp-sidebar-block'>
+                <div class='lp-sidebar-head lp-head-gray'>
+                  <span class='material-icons-outlined notranslate' style='font-size:18px;color:#fff' translate='no'>label</span>
+                  <span class='stitle'>CATEGORY</span>
+                </div>
+                <div class='lp-cats'>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/NEWS&quot;' style='background:#dbeafe;color:#1d4ed8'>NEWS</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/INTERVIEW&quot;' style='background:#fce7f3;color:#be185d'>INTERVIEW</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/LIFESTYLE&quot;' style='background:#f3e8ff;color:#7e22ce'>LIFESTYLE</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/USEFUL&quot;' style='background:#fef9c3;color:#854d0e'>USEFUL</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/COOPERATION&quot;' style='background:#dcfce7;color:#166534'>COOPERATION</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/K-FOOD&quot;' style='background:#fee2e2;color:#b91c1c'>K-FOOD</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/REAL-ESTATE&quot;' style='background:#ccfbf1;color:#0f766e'>REAL-ESTATE</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/EVENT&quot;' style='background:#ffedd5;color:#c2410c'>EVENT</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/BOARD&quot;' style='background:#f0f0f0;color:#555555'>BOARD</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/YOUTUBE&quot;' style='background:#fee2e2;color:#dc2626'>YOUTUBE</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/BANNER&quot;' style='background:#e0f2fe;color:#0369a1'>BANNER</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/SPECIAL&quot;' style='background:#ede9fe;color:#4c1d95'>SPECIAL</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/CONTRIBUTION&quot;' style='background:#ecfdf5;color:#065f46'>CONTRIBUTION</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/MARKET&quot;' style='background:#fff7ed;color:#9a3412'>MARKET</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/EBOOK&quot;' style='background:#f0fdf4;color:#14532d'>E-BOOK</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/PHOTO&quot;' style='background:#f0f9ff;color:#0c4a6e'>PHOTO</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/VIETNAM&quot;' style='background:#fef2f2;color:#991b1b'>VIETNAM</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/BUILDING&quot;' style='background:#fef3c7;color:#78350f'>BUILDING</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/KOREAN&quot;' style='background:#eff6ff;color:#1e40af'>KOREAN</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/TRANSPORTATION&quot;' style='background:#f5f3ff;color:#5b21b6'>TRANSPORTATION</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/COLLABORATION&quot;' style='background:#ecfdf5;color:#064e3b'>COLLABORATION</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/APPs&quot;' style='background:#f0f9ff;color:#0369a1'>APPs</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/SOFTWARE&quot;' style='background:#faf5ff;color:#6b21a8'>SOFTWARE</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/TECHNOLOGY&quot;' style='background:#eff6ff;color:#1e3a8a'>TECHNOLOGY</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/AUDITING&quot;' style='background:#fff1f2;color:#9f1239'>AUDITING</a>
+                  <a class='lp-cat-pill' expr:href='data:blog.homepageUrl + &quot;search/label/YELLOWKOREA&quot;' style='background:#fef3c7;color:#92400e'>YELLOWPAGE</a>
+                </div>
+              </div>
+            </b:includable>
+          </b:widget>
+          <b:widget id='HTML104' locked='false' title='CONTACT' type='HTML' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='content'/>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <div class='lp-sidebar-block' id='lpContactBlock'>
+                <div class='lp-sidebar-head lp-head-dark'>
+                  <span class='material-icons-outlined notranslate' style='font-size:18px;color:#fff' translate='no'>phone</span>
+                  <span class='stitle'>CONTACT</span>
+                </div>
+                <div id='lp-contact-list'>
+                  <div style='padding:15px;text-align:center;font-size:12px;color:#888;'>Đang tải...</div>
+                </div>
+                <div id='lp-contact-pager' style='display:none;justify-content:center;padding:10px;gap:4px;border-top:1px solid #f0f0f0;flex-wrap:wrap;'/>
+              </div>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div id='footer'>
+      <div><div>
+        <div style='background:#1a1a1a;padding:18px 32px'>
+          <div style='max-width:1600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px'>
+            
+            <!-- Logo -->
+            <a expr:href='data:blog.homepageUrl'>
+              <img alt='Lifeplaza' src='https://blogger.googleusercontent.com/img/a/AVvXsEimZpVMLBOwAuZRLhO94AqNQcX1fswtzjZiJRr_IgLlvHpaLTlrJTcmys2Oag1gIWt10o7z611v3m1QJ3qfwl8g_zSWtj9IeYKTxQJZV3ih4Hp1iP-Y96ZH3yy6XpbcYyWo_D0zb1GNyt6HgXJXy5ZiEmLX4JaZuhPtprdob3MKZWPnd8xM6nNNyiI5rjk=s320' style='height:32px;width:auto;display:block'/>
+            </a>
+
+            <!-- Copyright -->
+            <div style='font-size:12px;color:#666'>
+              &#169; <data:blog.title/> &#183; Powered by <a href='https://www.blogger.com' style='color:#8BC34A;text-decoration:none' target='_blank'>Blogger</a>
+            </div>
+
+            <!-- Social -->
+            <div style='display:flex;gap:10px'>
+              <a href='#' onmouseout='this.style.background=&quot;#333&quot;' onmouseover='this.style.background=&quot;#8BC34A&quot;' style='display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#333;color:#ccc;font-size:12px;font-weight:700;text-decoration:none;transition:background .2s'>f</a>
+              <a href='#' onmouseout='this.style.background=&quot;#333&quot;' onmouseover='this.style.background=&quot;#8BC34A&quot;' style='display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#333;color:#ccc;font-size:12px;font-weight:700;text-decoration:none;transition:background .2s'>in</a>
+              <a href='#' onmouseout='this.style.background=&quot;#333&quot;' onmouseover='this.style.background=&quot;#8BC34A&quot;' style='display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#333;color:#ccc;font-size:12px;font-weight:700;text-decoration:none;transition:background .2s'>&#9654;</a>
+            </div>
+
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- ===== SCROLL TO TOP BUTTON ===== -->
+    <button id='lp-scroll-top' onclick='window.scrollTo({top: 0, behavior: &quot;smooth&quot;})' title='Scroll to Top'>
+      <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'>
+        <line x1='12' x2='12' y1='19' y2='5'/>
+        <polyline points='5 12 12 5 19 12'/>
+      </svg>
+    </button>
+
+    <!-- ===== DYNAMIC BLOG URL DEFINITION ===== -->
+    <script type='text/javascript'>
+    //<![CDATA[
+    var __LP_BLOG_URL = (function(){
+      var u = window.location.origin || (window.location.protocol + '//' + window.location.hostname);
+      if (u.charAt(u.length - 1) !== '/') u += '/';
+      return u;
+    })();
+    //]]>
+    </script>
+
+    <!-- ===== MAIN APPLICATION SCRIPTS ===== -->
+    <script type='text/javascript'>
+    //<![CDATA[
+    // ── SLIDER & HOT NEWS (DYNAMIC WITH 3D GRID TRANSITION) ──
+    window.initLpSlider = function(){
+      var sliderEl = document.getElementById('lpSlider');
+      var slides = document.querySelectorAll('#lpSlider .lp-slide');
+      var dotsEl = document.getElementById('lpDots');
+      var progEl = document.getElementById('lpProgress');
+      if(!slides || !slides.length || !dotsEl || !progEl) return;
+
+      var COLS = 12, ROWS = 8, TRANS_MS = 2200, SLIDE_MS = 6000;
+      var cur = 0, total = slides.length, tmr, animating = false;
+
+      var contentLayer = document.createElement('div');
+      contentLayer.style.cssText = 'position:absolute;bottom:0;left:0;right:0;z-index:20;pointer-events:none;';
+      sliderEl.appendChild(contentLayer);
+
+      slides.forEach(function(sl){
+        var ov = sl.querySelector('.lp-slide-overlay');
+        var ct = sl.querySelector('.lp-slide-content');
+        if(ov) ov.style.display = 'none';
+        if(ct) ct.style.display = 'none';
+      });
+
+      var gradDiv = document.createElement('div');
+      gradDiv.className = 'lp-slide-overlay';
+      gradDiv.style.cssText = 'position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 55%,transparent 100%);pointer-events:none;';
+      contentLayer.appendChild(gradDiv);
+
+      var textDiv = document.createElement('div');
+      textDiv.className = 'lp-slide-content';
+      textDiv.style.cssText = 'position:relative;padding:20px;pointer-events:auto;';
+      contentLayer.appendChild(textDiv);
+
+      function getSlideContent(sl){
+        var ct = sl.querySelector('.lp-slide-content');
+        return ct ? ct.innerHTML : '';
+      }
+      function updateContent(sl){ textDiv.innerHTML = getSlideContent(sl); }
+
+      dotsEl.innerHTML = '';
+      for(var i=0; i<total; i++){
+        var d = document.createElement('button');
+        d.className = 'lp-dot' + (i === 0 ? ' active' : '');
+        d.setAttribute('data-i', i);
+        (function(n){ d.onclick = function(){ if(animating) return; stop(); go(n); start(); }; })(i);
+        dotsEl.appendChild(d);
+      }
+
+      updateContent(slides[0]);
+
+      function ui(){
+        dotsEl.querySelectorAll('.lp-dot').forEach(function(d,i){ d.className = 'lp-dot' + (i === cur ? ' active' : ''); });
+        progEl.style.width = (((cur + 1) / total) * 100) + '%';
+      }
+      function easeOutQuad(t){ return t * (2 - t); }
+
+      function buildOverlay(imgSrc, onDone){
+        var old = sliderEl.querySelector('.lp-grid-overlay');
+        if(old) old.parentNode.removeChild(old);
+
+        var wrap = document.createElement('div');
+        wrap.className = 'lp-grid-overlay';
+        wrap.style.cssText = 'position:absolute;inset:0;z-index:15;display:grid;pointer-events:none;grid-template-columns:repeat('+COLS+',1fr);grid-template-rows:repeat('+ROWS+',1fr);';
+
+        var W = sliderEl.offsetWidth || 800;
+        var H = sliderEl.offsetHeight || 360;
+        var maxDist = (COLS - 1) + (ROWS - 1);
+        var cellDur = TRANS_MS * 0.45;
+        var maxDelay = TRANS_MS - cellDur;
+
+        function computeCoverSize(natW, natH, cW, cH){
+          var scaleW = cW / natW, scaleH = cH / natH;
+          var scale = Math.max(scaleW, scaleH);
+          return {w: Math.round(natW * scale), h: Math.round(natH * scale)};
+        }
+        function computeCoverOffset(bgW, bgH, cW, cH){
+          return {x: Math.round((cW - bgW) / 2), y: Math.round((cH - bgH) * 0.20)};
+        }
+
+        var cells = [];
+        for(var r=0; r<ROWS; r++){
+          for(var c=0; c<COLS; c++){
+            var cell = document.createElement('div');
+            cell.dataset.c = c; cell.dataset.r = r;
+            cell.style.cssText = 'background-image:url('+imgSrc+');background-size:'+W+'px '+H+'px;background-position:0px 0px;background-repeat:no-repeat;transform:scale(0);transform-origin:center center;will-change:transform;';
+            cells.push(cell);
+            wrap.appendChild(cell);
+          }
+        }
+        sliderEl.appendChild(wrap);
+
+        var probe = new Image();
+        probe.onload = function(){
+          var sz = computeCoverSize(probe.naturalWidth, probe.naturalHeight, W, H);
+          var off = computeCoverOffset(sz.w, sz.h, W, H);
+          var cellW = W / COLS, cellH = H / ROWS;
+          cells.forEach(function(cell){
+            var c = parseInt(cell.dataset.c, 10);
+            var r = parseInt(cell.dataset.r, 10);
+            var px = off.x - c * cellW;
+            var py = off.y - r * cellH;
+            cell.style.backgroundSize = sz.w + 'px ' + sz.h + 'px';
+            cell.style.backgroundPosition = px.toFixed(1) + 'px ' + py.toFixed(1) + 'px';
+          });
+        };
+        probe.src = imgSrc;
+
+        requestAnimationFrame(function(){
+          cells.forEach(function(cell){
+            var c = parseInt(cell.dataset.c, 10);
+            var r = parseInt(cell.dataset.r, 10);
+            var dist = r + c;
+            var delay = easeOutQuad(dist / maxDist) * maxDelay;
+            (function(el, dl){
+              setTimeout(function(){
+                el.style.transition = 'transform ' + cellDur + 'ms cubic-bezier(0.25,0.46,0.45,0.94)';
+                el.style.transform = 'scale(1)';
+              }, dl);
+            })(cell, delay);
+          });
+        });
+
+        setTimeout(function(){
+          if(wrap.parentNode) wrap.parentNode.removeChild(wrap);
+          onDone();
+        }, TRANS_MS + 60);
+      }
+
+      function go(n){
+        if(animating) return;
+        animating = true;
+        var next = (n + total) % total;
+        var nextImg = slides[next].querySelector('img');
+        var imgSrc = nextImg ? nextImg.src : '';
+
+        updateContent(slides[next]);
+        ui_next(next);
+
+        buildOverlay(imgSrc, function(){
+          slides[cur].classList.remove('active');
+          slides[cur].style.opacity = '';
+          slides[cur].style.zIndex = '';
+          cur = next;
+          slides[cur].classList.add('active');
+          slides[cur].style.zIndex = '2';
+          animating = false;
+        });
+      }
+
+      function ui_next(next){
+        dotsEl.querySelectorAll('.lp-dot').forEach(function(d,i){ d.className = 'lp-dot' + (i === next ? ' active' : ''); });
+        progEl.style.width = (((next + 1) / total) * 100) + '%';
+      }
+
+      function start(){ tmr = setInterval(function(){ go(cur + 1); }, SLIDE_MS); }
+      function stop(){ clearInterval(tmr); }
+      window.sliderMove = function(d){ stop(); animating = false; go(cur + d); start(); };
+      ui(); start();
+    };
+
+    (function(){
+      // Synchronous reformat for server-rendered posts
+      var PLACEHOLDER = 'https://placehold.co/140x95/f0f0f0/aaa?text=News';
+      document.querySelectorAll('.post-outer').forEach(function(card){
+        var bodyEl = card.querySelector('.lp-body-src');
+        var thumbEl = card.querySelector('.lp-auto-thumb');
+        var excerptEl = card.querySelector('.post-excerpt-text');
+        if(!bodyEl || !thumbEl) return;
+        var html = bodyEl.innerHTML;
+        var m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+        thumbEl.src = (m && m[1]) ? m[1] : PLACEHOLDER;
+        if(!m){ thumbEl.style.opacity = '0.35'; }
+        if(excerptEl){
+          var tmp = document.createElement('div');
+          tmp.innerHTML = html;
+          var txt = (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+          excerptEl.textContent = txt.substring(0, 240);
+        }
+        bodyEl.parentNode.removeChild(bodyEl);
+      });
+
+      var perPage = 12;
+      var allPosts = [];
+      var filteredPosts = [];
+      var currentPage = 1;
+
+      var sliderWrap = document.getElementById('lpSliderWrapper');
+      var hotWrap = document.getElementById('lpHotNewsWrapper');
+      var postListWrap = document.querySelector('.lp-post-list');
+      var pagerWrap = document.getElementById('blog-pager');
+
+      var loc = location.href;
+      var isLabel = loc.indexOf('/search/label/') > -1;
+      var currentLabel = '';
+      if(isLabel){
+        var lm = loc.match(/\/search\/label\/([^\?&#]+)/);
+        if(lm) currentLabel = decodeURIComponent(lm[1]);
+      }
+      var isSearch = loc.indexOf('/search') > -1 && loc.indexOf('?q=') > -1;
+      var searchQuery = '';
+      if(isSearch){
+        var qm = loc.match(/\?q=([^&]+)/);
+        if(qm) searchQuery = decodeURIComponent(qm[1]).toLowerCase();
+      }
+
+      window.__lpMainAppCB = function(data) {
+        var entries = (data.feed && data.feed.entry) || [];
+        var excludeLabels = ['CONTACT', 'PRESIDENT'];
+        var isExcludePage = (currentLabel && excludeLabels.indexOf(currentLabel.toUpperCase()) > -1);
+
+        for(var i=0; i<entries.length; i++) {
+          var entry = entries[i];
+          var cats = entry.category || [];
+          var labels = cats.map(function(c){ return c.term; });
+          var hasExcluded = false;
+          if(!isExcludePage) {
+            for(var j=0; j<labels.length; j++) {
+              if(excludeLabels.indexOf(labels[j].toUpperCase()) > -1) { hasExcluded = true; break; }
+            }
+          }
+
+          var link = '';
+          for(var l=0; l<entry.link.length; l++){
+            if(entry.link[l].rel === 'alternate'){ link = entry.link[l].href; break; }
+          }
+
+          var imgUrl = entry.media$thumbnail ? entry.media$thumbnail.url.replace(/\/(s\d+|w\d+-h\d+)[^\/]*\//, '/s900/').replace(/\=s\d+[^\/]*$/, '=s900') : '';
+          if(!imgUrl) {
+            var content = (entry.content && entry.content.$t) || (entry.summary && entry.summary.$t) || '';
+            var imgMatch = content.match(/<img[^>]+src=["']([^"']+)["']/i);
+            imgUrl = imgMatch ? imgMatch[1] : 'https://placehold.co/900x500/f0f0f0/aaa?text=News';
+          }
+
+          var summaryText = (entry.summary && entry.summary.$t) || (entry.content && entry.content.$t) || '';
+          var tmp = document.createElement('div');
+          var htmlWithNewlines = summaryText.replace(/<br\s*[\/]?>/gi, '\n').replace(/<\/p>/gi, '\n').replace(/<\/div>/gi, '\n');
+          tmp.innerHTML = htmlWithNewlines;
+          var rawText = (tmp.textContent || tmp.innerText || '').trim();
+          var text = rawText.replace(/\s+/g, ' ').trim();
+          var excerpt = text.substring(0, 240) + (text.length > 240 ? '...' : '');
+
+          var rawDate = entry.published.$t;
+          var dateStr = rawDate.substring(0, 10);
+
+          allPosts.push({
+            title: entry.title.$t,
+            url: link,
+            img: imgUrl,
+            labels: labels,
+            date: dateStr,
+            excerpt: excerpt,
+            rawText: rawText,
+            hasExcluded: hasExcluded
+          });
+        }
+
+        var validGlobal = allPosts.filter(function(p){ return !p.hasExcluded; });
+
+        // 1. Slider
+        if(sliderWrap) {
+          var sliderHtml = '';
+          var sCount = Math.min(6, validGlobal.length);
+          for(var s=0; s<sCount; s++){
+            var p = validGlobal[s];
+            var firstLabel = p.labels.length ? p.labels[0] : 'NEWS';
+            sliderHtml += '<div class="lp-slide' + (s===0?' active':'') + '">' +
+              '<img alt="slide" src="'+p.img+'"/>' +
+              '<div class="lp-slide-overlay"></div>' +
+              '<div class="lp-slide-content">' +
+                '<span class="lp-slide-cat">'+firstLabel+'</span>' +
+                '<div class="lp-slide-date">'+p.date+'</div>' +
+                '<div class="lp-slide-title"><a href="'+p.url+'" style="color:#fff">'+p.title+'</a></div>' +
+                '<div class="lp-slide-sub">'+p.excerpt+'</div>' +
+                '<button class="lp-slide-btn" onclick="window.location=\''+p.url+'\'">Đọc tiếp / 더보기</button>' +
+              '</div>' +
+            '</div>';
+          }
+          sliderWrap.innerHTML = sliderHtml;
+          if(window.initLpSlider) window.initLpSlider();
+        }
+
+        // 2. Hot News
+        if(hotWrap) {
+          var hotHtml = '';
+          var startIdx = validGlobal.length > 8 ? 4 : 0;
+          var hCount = Math.min(5, validGlobal.length - startIdx);
+          if(hCount <= 0) hCount = Math.min(5, validGlobal.length);
+          for(var h=0; h<hCount; h++){
+            var pIdx = startIdx + h;
+            if(pIdx >= validGlobal.length) pIdx = h;
+            var p = validGlobal[pIdx];
+            hotHtml += '<a class="lp-hot-item" href="'+p.url+'">' +
+              '<div class="lp-hot-thumb">' +
+                '<img alt="" loading="lazy" src="'+p.img+'"/>' +
+                '<div class="lp-hot-num">'+(h+1)+'</div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="lp-hot-title">'+p.title+'</div>' +
+                '<div class="lp-hot-date">📅 '+p.date+'</div>' +
+              '</div>' +
+            '</a>';
+          }
+          hotWrap.innerHTML = hotHtml;
+        }
+
+        // 3. Main Post List & Pagination
+        if(postListWrap) {
+          filteredPosts = allPosts.filter(function(p){
+            if(p.hasExcluded && !isExcludePage) return false;
+            if(currentLabel) {
+              var match = false;
+              for(var i=0; i<p.labels.length; i++){
+                if(p.labels[i].toUpperCase() === currentLabel.toUpperCase()) { match=true; break; }
+              }
+              if(!match) return false;
+            }
+            if(searchQuery) {
+              if(p.title.toLowerCase().indexOf(searchQuery) === -1 && p.excerpt.toLowerCase().indexOf(searchQuery) === -1) return false;
+            }
+            return true;
+          });
+          renderPage(1);
+        }
+
+        // 4. Latest News List
+        var latestList = document.getElementById('lp-latest-list');
+        if (latestList) {
+          var lnHtml = '';
+          var lCount = Math.min(10, validGlobal.length);
+          for(var i=0; i<lCount; i++){
+            var p = validGlobal[i];
+            var firstLabel = p.labels.length ? p.labels[0] : '';
+            var labelHtml = firstLabel ? '<a href="/search/label/'+encodeURIComponent(firstLabel)+'" style="border-radius:2px;font-size:9px !important;padding:1px 6px;margin-right:2px">'+firstLabel+'</a>' : '';
+            lnHtml += '<li data-post-url="'+p.url+'">' +
+              '<a class="lp-ln-title" href="'+p.url+'">'+p.title+'</a>' +
+              '<div class="lp-ln-meta">' +
+                '<span class="lp-label-wrap lp-ln-labels">'+labelHtml+'</span>' +
+                '<span class="lp-ln-date">'+p.date+'</span>' +
+              '</div>' +
+            '</li>';
+          }
+          latestList.innerHTML = lnHtml;
+        }
+      };
+
+      function makeBadgeHTML(label) {
+        return '<a href="/search/label/' + encodeURIComponent(label) + '">' + label + '</a>';
+      }
+
+      function renderPage(page) {
+        currentPage = page;
+        var start = (page - 1) * perPage;
+        var end = start + perPage;
+        var pagePosts = filteredPosts.slice(start, end);
+
+        var html = '';
+        if(pagePosts.length === 0) {
+          html = '<div style="padding:20px;text-align:center;color:#888;">Không có bài viết nào. / No posts found.</div>';
+        } else {
+          for(var i=0; i<pagePosts.length; i++){
+            var p = pagePosts[i];
+            var badges = p.labels.map(makeBadgeHTML).join('');
+            html += '<div class="post-outer">' +
+              '<div class="post-thumbnail">' +
+                '<a href="'+p.url+'">' +
+                  '<img alt="" class="lp-auto-thumb" src="'+p.img+'" loading="lazy" onerror="this.src=\'https://placehold.co/140x95/f0f0f0/aaa?text=News\'"/>' +
+                '</a>' +
+              '</div>' +
+              '<div class="post-body-container">' +
+                '<div class="post-title">' +
+                  '<a href="'+p.url+'">' + p.title + '</a>' +
+                '</div>' +
+                '<div class="post-meta">' +
+                  '<span class="lp-label-wrap lp-post-labels">' + badges + '</span>' +
+                  '<span class="post-date">' + p.date + '</span>' +
+                '</div>' +
+                '<div class="post-excerpt-text">' + p.excerpt + '</div>' +
+              '</div>' +
+            '</div>';
+          }
+        }
+
+        postListWrap.style.opacity = '0.5';
+        setTimeout(function() {
+          postListWrap.innerHTML = html;
+          postListWrap.style.opacity = '1';
+          postListWrap.style.transition = 'opacity 0.3s ease';
+        }, 100);
+
+        renderPagination();
+        if(page > 1) {
+          var topPos = postListWrap.previousElementSibling ? postListWrap.previousElementSibling.offsetTop : postListWrap.offsetTop;
+          window.scrollTo({ top: topPos - 20, behavior: 'smooth' });
+        }
+      }
+
+      window.goToPage = function(p) { renderPage(p); };
+
+      function renderPagination() {
+        if(!pagerWrap) return;
+        var totalPages = Math.ceil(filteredPosts.length / perPage);
+        if(totalPages <= 1) { pagerWrap.style.display = 'none'; return; }
+        pagerWrap.style.display = 'flex';
+
+        var html = '';
+        var startP = Math.max(1, currentPage - 2);
+        var endP   = Math.min(totalPages, startP + 4);
+        startP     = Math.max(1, endP - 4);
+
+        if(currentPage > 1) html += '<button class="bp-arrow" onclick="goToPage('+(currentPage-1)+')">&#8249;</button>';
+        else html += '<button class="bp-arrow disabled">&#8249;</button>';
+
+        if(startP > 1){
+          html += '<button class="bp-num" onclick="goToPage(1)">1</button>';
+          if(startP > 2) html += '<span class="bp-ellipsis">&middot;&middot;&middot;</span>';
+        }
+
+        for(var i = startP; i <= endP; i++){
+          if(i === currentPage) html += '<button class="bp-num bp-active">'+i+'</button>';
+          else html += '<button class="bp-num" onclick="goToPage('+i+')">'+i+'</button>';
+        }
+
+        if(endP < totalPages){
+          if(endP < totalPages - 1) html += '<span class="bp-ellipsis">&middot;&middot;&middot;</span>';
+          html += '<button class="bp-num" onclick="goToPage('+totalPages+')">'+totalPages+'</button>';
+        }
+
+        if(currentPage < totalPages) html += '<button class="bp-arrow" onclick="goToPage('+(currentPage+1)+')">&#8250;</button>';
+        else html += '<button class="bp-arrow disabled">&#8250;</button>';
+
+        pagerWrap.innerHTML = html;
+      }
+
+      // Load main feed using dynamic URL
+      var s = document.createElement('script');
+      s.src = __LP_BLOG_URL + 'feeds/posts/default?alt=json-in-script&max-results=500&callback=__lpMainAppCB';
+      document.head.appendChild(s);
+
+      // Search listeners
+      var inputDesk = document.getElementById('lpSearchInput');
+      if(inputDesk) {
+        inputDesk.addEventListener('keydown', function(e){ if(e.key === 'Enter') window.location = __LP_BLOG_URL + 'search?q=' + encodeURIComponent(this.value); });
+      }
+      var btnDesk = document.querySelector('.lp-search-btn');
+      if(btnDesk) {
+        btnDesk.addEventListener('click', function(){ var v = document.getElementById('lpSearchInput').value; if(v) window.location = __LP_BLOG_URL + 'search?q=' + encodeURIComponent(v); });
+      }
+      var inputMob = document.getElementById('lpSearchInputMobile');
+      if(inputMob) {
+        inputMob.addEventListener('keydown', function(e){ if(e.key === 'Enter') window.location = __LP_BLOG_URL + 'search?q=' + encodeURIComponent(this.value); });
+      }
+      var btnMob = document.querySelector('.lp-search-btn-mobile');
+      if(btnMob) {
+        btnMob.addEventListener('click', function(){ var v = document.getElementById('lpSearchInputMobile').value; if(v) window.location = __LP_BLOG_URL + 'search?q=' + encodeURIComponent(v); });
+      }
+    })();
+
+    // ── AUTO JUMP TO COMPANY POST ──
+    window.jumpToCompany = function(query, event) {
+      if(event) event.preventDefault();
+      window.__lpJumpQuery = query.toLowerCase().trim();
+      var s = document.createElement('script');
+      s.src = __LP_BLOG_URL + 'feeds/posts/summary?q=' + encodeURIComponent(query) + '&max-results=10&alt=json-in-script&callback=__lpJumpCB';
+      document.head.appendChild(s);
+    };
+    window.__lpJumpCB = function(data) {
+      if(data.feed && data.feed.entry && data.feed.entry.length > 0) {
+        var targetEntry = null;
+        for(var i=0; i<data.feed.entry.length; i++) {
+          if(data.feed.entry[i].title.$t.toLowerCase().trim() === window.__lpJumpQuery) {
+            targetEntry = data.feed.entry[i];
+            break;
+          }
+        }
+        if(!targetEntry) targetEntry = data.feed.entry[0];
+        var link = null;
+        for(var j=0; j<targetEntry.link.length; j++){
+          if(targetEntry.link[j].rel === 'alternate') { link = targetEntry.link[j].href; break; }
+        }
+        if(link) window.location.href = link;
+      }
+    };
+    //]]>
+    </script>
+
+    <!-- ===== YELLOWKOREA DIRECTORY JS ===== -->
+    <script type='text/javascript'>
+    //<![CDATA[
+    (function() {
+      var CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQSfB-FOOv_NO04oJSZMBcoqF_MjB4k6eYa1KgiDLfrqG8DmhKzRlDN_yPV2NjJtkxI7rvV-_3RUjAq/pub?output=csv';
+      var YK_ALL = [];
+      var YK_FILTERED = [];
+      var YK_PAGE = 1;
+      var YK_PER_PAGE = 20;
+      var YK_ACTIVE_CAT = '전체';
+      var YK_ACTIVE_CITY = '';
+      var YK_SEARCH = '';
+
+      function parseCSV(text) {
+        var rows = [];
+        var lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+        for (var i = 1; i < lines.length; i++) {
+          var line = lines[i];
+          if (!line.trim()) continue;
+          var fields = [];
+          var cur = '';
+          var inQ = false;
+          for (var c = 0; c < line.length; c++) {
+            var ch = line[c];
+            if (ch === '"') {
+              if (inQ && line[c+1] === '"') { cur += '"'; c++; }
+              else inQ = !inQ;
+            } else if (ch === ',' && !inQ) {
+              fields.push(cur); cur = '';
+            } else { cur += ch; }
+          }
+          fields.push(cur);
+          if (fields.length >= 5) {
+            var addr = (fields[2] || '').replace(/\s*회비\s*납부.*$/i, '').trim();
+            var rawRating = (fields[5] || '').trim();
+            var ratingVal = 0;
+            for (var ri = 0; ri < rawRating.length; ri++) {
+              if (rawRating[ri] === '★') ratingVal++;
+            }
+            rows.push({
+              cat:    fields[0].trim(),
+              name:   fields[1].trim(),
+              addr:   addr,
+              phone:  fields[3].trim(),
+              city:   fields[4].trim().toUpperCase().replace(/BẮC /g,'BAC ').replace(/Ắ/g,'A').replace(/Ầ/g,'A'),
+              rating: ratingVal,
+              map:    (fields[7] || '').trim()
+            });
+          }
+        }
+        return rows;
+      }
+
+      function buildStars(n) {
+        var html = '<span class="yk-stars">';
+        for (var i = 1; i <= 5; i++) {
+          html += '<span class="yk-star ' + (i <= n ? 'full' : 'empty') + '">★</span>';
+        }
+        html += '</span>';
+        return html;
+      }
+
+      function buildCard(b) {
+        var phone = b.phone || '';
+        var telHref = phone ? 'tel:' + phone.replace(/[\s\-\(\)~]/g,'').replace(/^\'/, '') : '#';
+        var starsHtml = (b.rating > 0) ? buildStars(b.rating) : '';
+        return '<div class="yk-card" data-cat="'+escH(b.cat)+'" data-city="'+escH(b.city)+'">' +
+          '<div class="yk-card-top">' +
+            '<div translate="no">' +
+              '<div class="yk-card-name">'+escH(b.name)+'</div>' +
+              '<div class="yk-card-cat">'+escH(b.cat)+'</div>' +
+            '</div>' +
+            '<div class="yk-card-meta" translate="no">' +
+              (starsHtml ? starsHtml : '') +
+              '<span style="font-size:12px;color:#aaa;">'+escH(b.city)+'</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="yk-card-info" style="margin-bottom:12px">' +
+            (b.addr ? '<div class="yk-card-info-row"><svg class="yk-card-info-icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>'+escH(b.addr.substring(0,80))+(b.addr.length>80?'...':'')+'</span></div>' : '') +
+            (phone ? '<div class="yk-card-info-row"><svg class="yk-card-info-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.07 12a19.79 19.79 0 01-3.07-8.67A2 2 0 013 1.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span>'+escH(phone)+'</span></div>' : '') +
+          '</div>' +
+          '<div class="yk-card-actions">' +
+            '<a class="yk-btn-primary" href="'+telHref+'"><span class="material-icons-outlined notranslate" style="font-size:18px;color:#fff" translate="no">phone</span> 연락하기</a>' +
+            (b.map ? '<a class="yk-btn-secondary" href="'+escH(b.map)+'" target="_blank">› 길찾기</a>' : '<a class="yk-btn-secondary" href="#" onclick="ykSearch(\''+escH(b.name).replace(/'/g,"\\'")+'\');return false">› 검색</a>') +
+          '</div>' +
+        '</div>';
+      }
+
+      function escH(s) {
+        return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      function applyFilters() {
+        var sortVal = document.getElementById('ykSortRating') ? document.getElementById('ykSortRating').value : '';
+
+        YK_FILTERED = YK_ALL.filter(function(b) {
+          if (YK_ACTIVE_CAT !== '전체' && b.cat !== YK_ACTIVE_CAT) return false;
+          if (YK_ACTIVE_CITY && b.city.indexOf(YK_ACTIVE_CITY) === -1) return false;
+          if (YK_SEARCH) {
+            var q = YK_SEARCH.toLowerCase();
+            if (b.name.toLowerCase().indexOf(q) === -1 &&
+                b.addr.toLowerCase().indexOf(q) === -1) return false;
+          }
+          if (sortVal && !isNaN(sortVal)) {
+            if (b.rating !== parseInt(sortVal, 10)) return false;
+          }
+          return true;
+        });
+
+        if (sortVal === 'high') {
+          YK_FILTERED.sort(function(a, b) {
+            var diff = (b.rating || 0) - (a.rating || 0);
+            if (diff !== 0) return diff;
+            return a.name.localeCompare(b.name);
+          });
+        } else if (sortVal === 'low') {
+          YK_FILTERED.sort(function(a, b) {
+            var diff = (a.rating || 0) - (b.rating || 0);
+            if (diff !== 0) return diff;
+            return a.name.localeCompare(b.name);
+          });
+        } else {
+          YK_FILTERED.sort(function(a, b) {
+            return a.name.localeCompare(b.name);
+          });
+        }
+
+        YK_PAGE = 1;
+        renderYKGrid();
+      }
+
+      function renderYKGrid() {
+        var grid = document.getElementById('ykGrid');
+        var pager = document.getElementById('ykPager');
+        var counter = document.getElementById('ykCounter');
+        if (!grid) return;
+
+        var total = YK_FILTERED.length;
+        var totalPages = Math.ceil(total / YK_PER_PAGE);
+        var start = (YK_PAGE - 1) * YK_PER_PAGE;
+        var slice = YK_FILTERED.slice(start, start + YK_PER_PAGE);
+
+        if (counter) counter.textContent = total + '개 업체';
+        if (slice.length === 0) {
+          grid.innerHTML = '<div class="yk-no-result" style="grid-column:1/-1">검색 결과가 없습니다.</div>';
+        } else {
+          grid.innerHTML = slice.map(buildCard).join('');
+        }
+
+        if (pager) {
+          if (totalPages <= 1) { pager.innerHTML = ''; return; }
+          var ph = '';
+          var sp = Math.max(1, YK_PAGE - 2);
+          var ep = Math.min(totalPages, sp + 4);
+          sp = Math.max(1, ep - 4);
+          ph += YK_PAGE > 1 ? '<button class="bp-arrow" onclick="ykGoPage('+(YK_PAGE-1)+')">&#8249;</button>' : '<button class="bp-arrow disabled">&#8249;</button>';
+          if (sp > 1) { ph += '<button class="bp-num" onclick="ykGoPage(1)">1</button>'; if (sp > 2) ph += '<span class="bp-ellipsis">&middot;&middot;&middot;</span>'; }
+          for (var p = sp; p <= ep; p++) ph += p === YK_PAGE ? '<button class="bp-num bp-active">'+p+'</button>' : '<button class="bp-num" onclick="ykGoPage('+p+')">'+p+'</button>';
+          if (ep < totalPages) { if (ep < totalPages-1) ph += '<span class="bp-ellipsis">&middot;&middot;&middot;</span>'; ph += '<button class="bp-num" onclick="ykGoPage('+totalPages+')">'+totalPages+'</button>'; }
+          ph += YK_PAGE < totalPages ? '<button class="bp-arrow" onclick="ykGoPage('+(YK_PAGE+1)+')">&#8250;</button>' : '<button class="bp-arrow disabled">&#8250;</button>';
+          pager.innerHTML = ph;
+        }
+      }
+
+      window.ykGoPage = function(p) { YK_PAGE = p; renderYKGrid(); document.getElementById('lp-yk-directory').scrollIntoView({behavior:'smooth',block:'start'}); };
+      window.ykCategorySelectFilter = function(sel) { YK_ACTIVE_CAT = sel.value; applyFilters(); };
+      window.ykCityFilter = function(sel) { YK_ACTIVE_CITY = sel.value; applyFilters(); };
+      window.ykRatingSort = function(sel) { applyFilters(); };
+      window.ykSearch = function(q) {
+        if (q !== undefined) {
+          var inp = document.getElementById('ykSearchInput');
+          if (inp) inp.value = q;
+          YK_SEARCH = q;
+        } else {
+          var inp2 = document.getElementById('ykSearchInput');
+          YK_SEARCH = inp2 ? inp2.value.trim() : '';
+        }
+        applyFilters();
+      };
+
+      function buildCitySelect(data) {
+        var cities = {};
+        data.forEach(function(b){ if(b.city) cities[b.city] = 1; });
+        var cityList = Object.keys(cities).sort();
+        var sel = document.getElementById('ykCitySelect');
+        if (!sel) return;
+        sel.innerHTML = '<option value="">모든 지역</option>';
+        cityList.forEach(function(c){
+          var opt = document.createElement('option');
+          opt.value = c; opt.textContent = c;
+          sel.appendChild(opt);
+        });
+      }
+
+      function buildCatFilters(data) {
+        var cats = {};
+        data.forEach(function(b){ if(b.cat) cats[b.cat] = (cats[b.cat]||0)+1; });
+        var sel = document.getElementById('ykCategorySelect');
+        if (sel) {
+          var optHtml = '<option value="전체">모든 업종 ('+data.length+')</option>';
+          Object.keys(cats).sort().forEach(function(c){
+            optHtml += '<option value="'+escH(c)+'">'+escH(c)+' ('+cats[c]+')</option>';
+          });
+          sel.innerHTML = optHtml;
+        }
+      }
+
+      function initYKDirectory() {
+        var path = window.location.pathname.toLowerCase();
+        var search = window.location.search.toLowerCase();
+        var full = path + search;
+
+        var isYK = full.indexOf('yellowkorea') !== -1 ||
+                   full.indexOf('yellow-korea') !== -1 ||
+                   full.indexOf('ko-cham') !== -1;
+
+        if (!isYK) return;
+
+        var dir = document.getElementById('lp-yk-directory');
+        if (dir) { dir.classList.add('active'); document.body.classList.add('yk-page'); }
+
+        ['lpSlider','lp-company-section','lp-news-section','blog-pager'].forEach(function(id){
+          var el = document.getElementById(id); if(el) el.style.display = 'none';
+        });
+        document.querySelectorAll('.lp-post-list,.lp-slider').forEach(function(el){ el.style.display='none'; });
+        document.querySelectorAll('.blog-pager:not(#ykPager)').forEach(function(el){ el.style.display='none'; });
+
+        var style = document.createElement('style');
+        style.textContent = '#sidebar{display:none!important}.lp-grid{grid-template-columns:1fr!important}#main{max-width:100%!important}';
+        document.head.appendChild(style);
+
+        var grid = document.getElementById('ykGrid');
+        if (grid) grid.innerHTML = '<div class="yk-no-result" style="grid-column:1/-1">⏳ 데이터를 불러오는 중...</div>';
+
+        fetch(CSV_URL)
+          .then(function(r){ return r.text(); })
+          .then(function(text){
+            YK_ALL = parseCSV(text);
+            YK_ALL.sort(function(a, b) { return a.name.localeCompare(b.name); });
+            buildCatFilters(YK_ALL);
+            buildCitySelect(YK_ALL);
+            YK_FILTERED = YK_ALL.slice();
+            renderYKGrid();
+          })
+          .catch(function(err){
+            if (grid) grid.innerHTML = '<div class="yk-no-result" style="grid-column:1/-1">⚠️ 데이터 로드 실패. 잠시 후 다시 시도해주세요.</div>';
+          });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initYKDirectory);
+      } else {
+        initYKDirectory();
+      }
+    })();
+    //]]>
+    </script>
+
+    <!-- ===== CONTACT SIDEBAR AJAX CALLBACK ===== -->
+    <script type='text/javascript'>
+    //<![CDATA[
+    window.__lpContactCB = function(data) {
+      var listEl = document.getElementById('lp-contact-list');
+      var pagerEl = document.getElementById('lp-contact-pager');
+      if (!listEl) return;
+
+      var entries = (data && data.feed && data.feed.entry) || [];
+      if (!entries.length) {
+        listEl.innerHTML = '<div style="padding:15px;text-align:center;font-size:11px;color:#aaa;">Không có dữ liệu.</div>';
+        return;
+      }
+
+      var COLORS = ['#b8a040','#1d4ed8','#00a3b4','#6b21a8','#ea580c','#047857','#be123c','#b45309','#0e7490'];
+      var cards = [];
+
+      for (var i = 0; i < entries.length; i++) {
+        var e = entries[i];
+        var title = (e.title && e.title.$t) || '';
+        var postUrl = '';
+        if (e.link) {
+          for (var l = 0; l < e.link.length; l++) {
+            if (e.link[l].rel === 'alternate') { postUrl = e.link[l].href; break; }
+          }
+        }
+        var imgSrc = (e.media$thumbnail && e.media$thumbnail.url) ? e.media$thumbnail.url.replace('=s72-c','=s120-c') : '';
+        var phone = '', address = '';
+        var ct = (e.content && e.content.$t) || '';
+        var plain = ct.replace(/<[^>]+>/g, '\n').replace(/&nbsp;/g,' ').replace(/\u00a0/g,' ');
+        var lns = plain.split('\n').map(function(s){ return s.replace(/[●•▶\-]/g,'').trim(); }).filter(function(s){ return s.length > 3; });
+        for (var li = 0; li < lns.length; li++) {
+          if (/^[\+\d\s\-\(\)]{7,}/.test(lns[li])) { phone = lns[li]; break; }
+        }
+        for (var li2 = 0; li2 < lns.length; li2++) {
+          if (lns[li2] !== phone && lns[li2].length > 10) { address = lns[li2]; break; }
+        }
+
+        var hash = 0;
+        for (var c = 0; c < title.length; c++) hash = title.charCodeAt(c) + ((hash << 5) - hash);
+        var bg = COLORS[Math.abs(hash) % COLORS.length];
+        var initials = title.split(' ').slice(0,2).map(function(w){ return w.charAt(0); }).join('').toUpperCase() || 'CT';
+
+        var logoHtml = imgSrc
+          ? '<img src="' + imgSrc + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'" alt="' + title + '" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:4px"/>'
+          + '<div class="lp-contact-fallback" style="display:none;background:' + bg + ';color:#fff;font-weight:800;font-size:11px">' + initials + '</div>'
+          : '<div class="lp-contact-fallback" style="display:flex;background:' + bg + ';color:#fff;font-weight:800;font-size:11px">' + initials + '</div>';
+
+        cards.push(
+          '<a class="lp-contact-item" href="' + postUrl + '">' +
+            '<div class="lp-contact-logo-sidebar">' + logoHtml + '</div>' +
+            '<div translate="no" class="lp-contact-info">' +
+              '<div class="lp-contact-name">' + title + '</div>' +
+              '<div class="lp-contact-phone">' + (phone || 'Xem chi tiết') + '</div>' +
+              '<div class="lp-contact-addr">' + (address || '') + '</div>' +
+            '</div>' +
+          '</a>'
+        );
+      }
+
+      var PER = 5;
+      var total = Math.ceil(cards.length / PER);
+      function goPage(pg) {
+        listEl.innerHTML = cards.slice((pg-1)*PER, pg*PER).join('');
+        if (total > 1) {
+          pagerEl.style.display = 'flex';
+          pagerEl.innerHTML = '';
+          var mkBtn = function(label, page, active) {
+            var a = document.createElement('a');
+            a.href = 'javascript:void(0)';
+            a.className = 'lp-contact-page' + (active ? ' lp-pg-active' : '');
+            a.innerHTML = label;
+            a.onclick = function(){ goPage(page); };
+            pagerEl.appendChild(a);
+          };
+          mkBtn('&lt;', Math.max(1, pg-1), false);
+          for (var p = 1; p <= total; p++) mkBtn(p, p, p === pg);
+          mkBtn('&gt;', Math.min(total, pg+1), false);
+        }
+      }
+      goPage(1);
+    };
+
+    // Load contact JSONP dynamically
+    (function(){
+      var cs = document.createElement('script');
+      cs.src = __LP_BLOG_URL + 'feeds/posts/default/-/CONTACT?alt=json-in-script&max-results=50&callback=__lpContactCB';
+      document.head.appendChild(cs);
+    })();
+    //]]>
+    </script>
+
+    <!-- ===== MOBILE MENU JS ===== -->
+    <script type='text/javascript'>
+    //<![CDATA[
+    function lpMenuOpen(){
+      var m = document.getElementById('lp-mobile-menu');
+      var o = document.getElementById('lp-nav-mobile-overlay');
+      if(m) m.classList.add('open');
+      if(o) o.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function lpMenuClose(){
+      var m = document.getElementById('lp-mobile-menu');
+      var o = document.getElementById('lp-nav-mobile-overlay');
+      if(m) m.classList.remove('open');
+      if(o) o.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function lpSubToggle(arrow){
+      var li = arrow.parentElement;
+      li.classList.toggle('mm-open');
+    }
+    //]]>
+    </script>
+
+    <!-- ===== STICKY NAVBAR JS ===== -->
+    <script type='text/javascript'>
+    //<![CDATA[
+    (function(){
+      var lastScrollY = window.scrollY || window.pageYOffset;
+      function onScroll() {
+        var y = window.scrollY || window.pageYOffset;
+        var isMobile = window.innerWidth <= 640;
+        if (isMobile) {
+          document.body.classList.remove('scrolled');
+          if (y <= 20) {
+            document.body.classList.remove('scroll-down');
+            document.body.classList.remove('scroll-up');
+          } else if (y > 150) {
+            if (y > lastScrollY) {
+              document.body.classList.add('scroll-down');
+              document.body.classList.remove('scroll-up');
+            } else if (y < lastScrollY - 8) {
+              document.body.classList.add('scroll-up');
+              document.body.classList.remove('scroll-down');
+            }
+          }
+        } else {
+          document.body.classList.remove('scroll-down');
+          document.body.classList.remove('scroll-up');
+          var isScrolled = document.body.classList.contains('scrolled');
+          if (!isScrolled && y > 150) {
+            document.body.classList.add('scrolled');
+          } else if (isScrolled && y <= 20) {
+            document.body.classList.remove('scrolled');
+          }
+        }
+        lastScrollY = y;
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+    //]]>
+    </script>
+
+    <!-- ===== COOKIES & LANG SWITCHER JS ===== -->
+    <script type='text/javascript'>
+    //<![CDATA[
+    function lpSetCookie(name, value) {
+      var host = location.hostname;
+      document.cookie = name + '=' + value + ';path=/;domain=' + host;
+      document.cookie = name + '=' + value + ';path=/;domain=.' + host;
+      document.cookie = name + '=' + value + ';path=/';
+    }
+    function lpGetCookie(name) {
+      var m = document.cookie.match('(?:^|;)\\s*' + name + '=([^;]+)');
+      return m ? decodeURIComponent(m[1]) : '';
+    }
+    function lpExpireCookie(name) {
+      var host = location.hostname;
+      var past = 'expires=Thu, 01 Jan 1970 00:00:00 UTC';
+      var hostParts = host.split('.');
+      document.cookie = name + '=;' + past + ';path=/';
+      document.cookie = name + '=;' + past + ';path=/;domain=' + host;
+      document.cookie = name + '=;' + past + ';path=/;domain=.' + host;
+      if (hostParts.length > 2) {
+        var parentDomain = hostParts.slice(1).join('.');
+        document.cookie = name + '=;' + past + ';path=/;domain=' + parentDomain;
+        document.cookie = name + '=;' + past + ';path=/;domain=.' + parentDomain;
+      }
+    }
+
+    window.lpSwitchLang = function(lang) {
+      if (lang === 'ko') {
+        lpExpireCookie('googtrans');
+        lpSetCookie('googtrans', '');
+        try {
+          var sel = document.querySelector('.goog-te-combo');
+          if (sel) { sel.value = ''; sel.dispatchEvent(new Event('change')); }
+        } catch(e) {}
+      } else {
+        lpSetCookie('googtrans', '/ko/' + lang);
+      }
+      setTimeout(function() {
+        window.location.href = location.pathname + location.search;
+      }, 100);
+    };
+
+    (function() {
+      var gt = lpGetCookie('googtrans');
+      var activeLang = 'ko';
+      if (gt && gt.indexOf('/ko/vi') !== -1) activeLang = 'vi';
+
+      function markActive() {
+        var btn = (activeLang === 'vi') ? document.getElementById('lpFlagVN') : document.getElementById('lpFlagKR');
+        if (btn) btn.classList.add('lp-lang-active');
+      }
+
+      function updateHeaderDate() {
+        var el = document.getElementById('lpHeaderDate');
+        if (!el) return;
+        var now = new Date();
+        var day = now.getDay();
+        var date = now.getDate();
+        var month = now.getMonth() + 1;
+        var year = now.getFullYear();
+
+        if (activeLang === 'vi') {
+          var daysVi = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+          el.textContent = daysVi[day] + ', ' + date + '/' + month + '/' + year;
+        } else {
+          var daysKo = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+          el.textContent = year + '년 ' + month + '월 ' + date + '일 ' + daysKo[day];
+        }
+      }
+
+      function markNoTranslate() {
+        document.querySelectorAll('#lp-nav a, #lp-menu a, #lp-mobile-menu a, #lp-nav-toggle').forEach(function(el) {
+          el.setAttribute('translate', 'no');
+          el.classList.add('notranslate');
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() { markActive(); markNoTranslate(); updateHeaderDate(); });
+      } else {
+        markActive(); markNoTranslate(); updateHeaderDate();
+      }
+    })();
+
+    window.googleTranslateElementInit = function() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'ko',
+        includedLanguages: 'vi,ko',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    };
+    //]]>
+    </script>
+    <script src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'/>
+
+    <!-- ===== SCROLL TO TOP LISTENERS ===== -->
+    <script type='text/javascript'>
+    //<![CDATA[
+    (function() {
+      var btn = document.getElementById('lp-scroll-top');
+      function checkScroll() {
+        if (!btn) btn = document.getElementById('lp-scroll-top');
+        if (btn) {
+          var y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
+          if (y > 300) {
+            btn.classList.add('visible');
+          } else {
+            btn.classList.remove('visible');
+          }
+        }
+      }
+      window.addEventListener('scroll', checkScroll, { passive: true });
+      checkScroll();
+    })();
+    //]]>
+    </script>
+
+    <!-- ===== READING PROGRESS BAR SCRIPT ===== -->
+    <script type='text/javascript'>
+    //<![CDATA[
+    (function() {
+      var bar = document.getElementById('lp-reading-progress-bar');
+      if (!bar) return;
+      function updateProgressBar() {
+        var winScroll = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
+        var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        var scrolled = (height > 0) ? (winScroll / height) * 100 : 0;
+        bar.style.width = scrolled + '%';
+      }
+      window.addEventListener('scroll', updateProgressBar, { passive: true });
+      updateProgressBar();
+    })();
+    //]]>
+    </script>
+
+  </body>
+</html>
